@@ -1,0 +1,38 @@
+.logo-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-color: #ffffff;
+  opacity: 1;
+  transition: opacity 120ms ease-out;
+  will-change: opacity;
+}
+
+.logo-intro--fading {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.logo-intro__image {
+  display: block;
+  width: clamp(180px, 42vw, 320px);
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 484 / 160;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-intro {
+    transition-duration: 0ms;
+  }
+}

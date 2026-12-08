@@ -1,0 +1,42 @@
+.home-page {
+  width: 100%;
+  overflow-x: clip;
+}
+
+.hero-expand-stage {
+  --expand-progress: 0;
+  --content-progress: 0;
+
+  position: relative;
+  width: 100%;
+  height: 240vh;
+  height: 240dvh;
+}
+
+.hero-expand-stage__sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.home-page__cubes {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-expand-stage {
+    height: auto;
+  }
+
+  .hero-expand-stage__sticky {
+    position: relative;
+    height: auto;
+  }
+}
