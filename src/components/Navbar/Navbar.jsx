@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import './Navbar.css'
 
-const LOGO_URL =
+const INITIAL_LOGO_URL =
+  'https://pub-b88455fc17c04e63a0f32324fc1620df.r2.dev/animations/image.png'
+const SCROLLED_LOGO_URL =
   'https://pub-b88455fc17c04e63a0f32324fc1620df.r2.dev/animations/logo.png'
 const SCROLL_THRESHOLD = 24
 
@@ -57,6 +59,7 @@ function MenuIcon({ isOpen }) {
 }
 
 function NavbarContent({
+  logoSrc,
   isDholeraOpen,
   onToggleDholera,
   isMobileMenuOpen,
@@ -81,11 +84,7 @@ function NavbarContent({
               Home
             </a>
           </li>
-          <li>
-            <a href="#about" className="navbar__link">
-              About
-            </a>
-          </li>
+          
           <li>
             <button
               type="button"
@@ -94,7 +93,7 @@ function NavbarContent({
               aria-haspopup="true"
               aria-expanded={isDholeraOpen}
             >
-              <span>Dholera</span>
+              <span> About Dholera</span>
               <ChevronDownIcon isOpen={isDholeraOpen} />
             </button>
           </li>
@@ -108,10 +107,8 @@ function NavbarContent({
 
       <a href="#home" className="navbar__logo-link" aria-label="Indus Valley Home">
         <img
-          src={LOGO_URL}
+          src={logoSrc}
           alt="Indus Valley"
-          width={484}
-          height={160}
           className="navbar__logo"
         />
       </a>
@@ -170,6 +167,7 @@ export function Navbar() {
         inert={isScrolled}
       >
         <NavbarContent
+          logoSrc={INITIAL_LOGO_URL}
           isDholeraOpen={isDholeraOpen}
           onToggleDholera={toggleDholera}
           isMobileMenuOpen={isMobileMenuOpen}
@@ -184,6 +182,7 @@ export function Navbar() {
         inert={!isScrolled}
       >
         <NavbarContent
+          logoSrc={SCROLLED_LOGO_URL}
           isDholeraOpen={isDholeraOpen}
           onToggleDholera={toggleDholera}
           isMobileMenuOpen={isMobileMenuOpen}

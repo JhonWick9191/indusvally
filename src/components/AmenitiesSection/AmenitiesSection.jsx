@@ -6,7 +6,7 @@ import {
   useReducedMotion,
   useScroll,
 } from 'motion/react'
-import { Globe3D } from './Globe3D'
+// import { Globe3D } from './Globe3D'
 import './AmenitiesSection.css'
 
 const AMENITY_IMAGE_URL =
@@ -77,7 +77,7 @@ export function AmenitiesSection() {
         <div className="amenities-showcase__rail" aria-hidden="true">
           <span className="amenities-showcase__rail-line" />
           <img
-            src="https://pub-b88455fc17c04e63a0f32324fc1620df.r2.dev/animations/WhatsApp%20Image%202026-12-09%20at%202.14.01%20PM.jpeg"
+            src="https://pub-b88455fc17c04e63a0f32324fc1620df.r2.dev/animations/image.png"
             alt=""
             className="amenities-showcase__rail-diamond"
             decoding="async"
@@ -107,9 +107,9 @@ export function AmenitiesSection() {
       </nav>
 
       {/* CENTER COLUMN: Realistic Interactive 3D Earth Globe with Gujarat Pin */}
-      <div className="amenities-showcase__globe-col">
+      {/* <div className="amenities-showcase__globe-col">
         <Globe3D />
-      </div>
+      </div> */}
 
       {/* RIGHT COLUMN: Amenity Image Only */}
       <div className="amenities-showcase__card-col">

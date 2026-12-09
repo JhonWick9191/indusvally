@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import Hero from '../components/Hero/Hero'
 import ExpandingSection from '../components/ExpandingSection/ExpandingSection'
+import CounterSection from '../components/CounterSection/CounterSection'
 import AmenitiesSection from '../components/AmenitiesSection/AmenitiesSection'
 // import { BackgroundCubesGrid } from '@/components/ui/background-cubes-grid'
 import './Home.css'
@@ -67,6 +68,7 @@ export function Home() {
           <ExpandingSection />
         </div>
       </div>
+      <CounterSection />
       <AmenitiesSection />
       <section className="home-page__cubes" aria-label="Interactive cubes grid">
         {/* <BackgroundCubesGrid /> */}

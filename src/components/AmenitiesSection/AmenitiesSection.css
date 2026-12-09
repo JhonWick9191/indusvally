@@ -2,7 +2,7 @@
   position: relative;
   width: 100%;
   background: linear-gradient(180deg, #f6f3ee 0%, #f1ede5 14%, #f1ede5 100%);
-  padding: clamp(72px, 10vw, 128px) 0 0;
+  padding: clamp(56px, 7vw, 96px) 0 0;
   overflow-x: clip;
 }
 
@@ -19,7 +19,7 @@
   align-items: center;
   text-align: center;
   max-width: 680px;
-  margin: 0 auto clamp(20px, 3vw, 36px);
+  margin: 0 auto clamp(28px, 4vw, 48px);
 }
 
 .amenities-section__eyebrow {
@@ -76,13 +76,13 @@
   padding: 24px clamp(20px, 4vw, 56px) clamp(72px, 10vw, 120px);
 }
 
-/* 3-Column Showcase */
+/* 2-Column Showcase */
 .amenities-showcase {
   width: 100%;
   max-width: 1400px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(220px, 0.78fr) minmax(350px, 1.25fr) minmax(280px, 0.9fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 50%);
   align-items: center;
   gap: clamp(20px, 3vw, 44px);
 }
@@ -223,33 +223,39 @@
 
 /* RIGHT COLUMN: Image Only */
 .amenities-showcase__card-col {
+  width: 100%;
+  height: 100%;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: center;
   min-width: 0;
 }
 
 .amenities-card {
   width: 100%;
-  max-width: 420px;
-  border-radius: 2px;
-  overflow: hidden;
-  box-shadow: 0 22px 54px -20px rgba(24, 24, 27, 0.18);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .amenities-card__media {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  background-color: #e6dfd2;
+  height: 100%;
+  max-height: 70dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .amenities-card__image {
+  border-radius: 30px;
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  max-height: 70dvh;
+  object-fit: contain;
   object-position: center;
 }
 
@@ -261,7 +267,7 @@
   }
 
   .amenities-showcase {
-    grid-template-columns: minmax(190px, 0.78fr) minmax(270px, 1.15fr) minmax(230px, 0.85fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 50%);
     gap: 20px;
   }
 
@@ -277,11 +283,11 @@
 /* Mobile */
 @media (max-width: 767px) {
   .amenities-section {
-    padding-top: 56px;
+    padding-top: 48px;
   }
 
   .amenities-section__header {
-    margin-bottom: 16px;
+    margin-bottom: 24px;
   }
 
   .amenities-section__eyebrow {
@@ -311,7 +317,7 @@
   }
 
   .amenities-showcase__list-col {
-    order: 2;
+    order: 1;
     gap: 12px;
   }
 
@@ -341,7 +347,7 @@
   }
 
   .amenities-showcase__card-col {
-    order: 3;
+    order: 2;
     justify-content: center;
   }
 

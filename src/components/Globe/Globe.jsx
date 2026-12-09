@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
+import './Globe.css'
 
 // Accurate geographic coordinates for Gujarat, India
 const GUJARAT_COORDS = { lat: 22.2587, lon: 71.1924 }
@@ -23,7 +24,7 @@ function latLonToVector3(lat, lon, radius = 1) {
  * Interactive, realistic 3D Earth globe centered on Gujarat, India.
  * Users can drag to rotate freely in 360 degrees.
  */
-export function Globe3D() {
+export function Globe() {
   const mountRef = useRef(null)
   const labelRef = useRef(null)
 
@@ -280,4 +281,4 @@ export function Globe3D() {
   )
 }
 
-export default Globe3D
+export default Globe

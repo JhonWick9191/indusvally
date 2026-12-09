@@ -1,0 +1,211 @@
+.counter-section {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(180deg, #ffffff 0%, #f6f3ee 100%);
+  padding: clamp(56px, 7vw, 92px) clamp(20px, 4vw, 56px);
+  overflow-x: clip;
+}
+
+.counter-section__container {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.counter-section__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto clamp(32px, 4.5vw, 52px);
+}
+
+.counter-section__eyebrow {
+  margin: 0 0 8px;
+  color: #7c6742;
+  font-family: "Google Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-variation-settings: "GRAD" 0;
+  font-size: clamp(0.8125rem, 0.95vw, 0.9375rem);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.counter-section__heading {
+  margin: 0;
+  color: #18181b;
+  font-family: "Google Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-variation-settings: "GRAD" 0;
+  font-size: clamp(1.85rem, 3.2vw, 2.95rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.counter-section__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  justify-items: center;
+  align-items: center;
+  gap: clamp(18px, 2.6vw, 34px);
+}
+
+@keyframes counter-gold-border-flow {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.counter-circle {
+  position: relative;
+  width: clamp(176px, 16.5vw, 218px);
+  aspect-ratio: 1 / 1;
+  border: none;
+  border-radius: 50%;
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 1.8vw, 22px);
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: 0 10px 30px -18px rgba(24, 24, 27, 0.12);
+  will-change: transform, opacity;
+}
+
+.counter-circle::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 240%;
+  aspect-ratio: 1 / 1;
+  z-index: -2;
+  background: conic-gradient(
+    from 0deg,
+    #8b692b 0deg,
+    #d4b680 55deg,
+    #f7e7b4 110deg,
+    #c69c4d 170deg,
+    #7d5d23 225deg,
+    #e6cc8f 290deg,
+    #f5e3ad 330deg,
+    #8b692b 360deg
+  );
+  transform: translate(-50%, -50%) rotate(0deg);
+  animation: counter-gold-border-flow 4.5s linear infinite;
+  will-change: transform;
+}
+
+.counter-circle::after {
+  content: '';
+  position: absolute;
+  inset: 2.5px;
+  z-index: -1;
+  border-radius: 50%;
+  background-color: #ffffff;
+}
+
+.counter-circle__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.counter-circle__number {
+  color: #0c1e3c;
+  font-family: "Google Sans", sans-serif;
+  font-size: clamp(1.9rem, 2.7vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.counter-circle__label {
+  margin: 0;
+  color: #3a3d45;
+  font-family: "Google Sans", sans-serif;
+  font-size: clamp(0.72rem, 0.82vw, 0.8rem);
+  font-weight: 500;
+  line-height: 1.38;
+  letter-spacing: -0.005em;
+  max-width: 21ch;
+}
+
+/* Tablet */
+@media (max-width: 1023px) {
+  .counter-section__heading {
+    font-size: clamp(1.7rem, 3.6vw, 2.35rem);
+    letter-spacing: -0.025em;
+  }
+
+  .counter-section__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .counter-circle {
+    width: clamp(184px, 28vw, 216px);
+  }
+}
+
+/* Mobile */
+@media (max-width: 599px) {
+  .counter-section {
+    padding: 48px 16px;
+  }
+
+  .counter-section__header {
+    margin-bottom: 28px;
+  }
+
+  .counter-section__eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.03em;
+  }
+
+  .counter-section__heading {
+    font-size: clamp(1.55rem, 6.2vw, 2rem);
+    letter-spacing: -0.025em;
+  }
+
+  .counter-section__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .counter-circle {
+    width: min(156px, 41vw);
+    padding: 12px;
+  }
+
+  .counter-circle::after {
+    inset: 2px;
+  }
+
+  .counter-circle__inner {
+    gap: 6px;
+  }
+
+  .counter-circle__number {
+    font-size: clamp(1.5rem, 5.5vw, 1.9rem);
+  }
+
+  .counter-circle__label {
+    font-size: 0.67rem;
+    line-height: 1.28;
+  }
+}
