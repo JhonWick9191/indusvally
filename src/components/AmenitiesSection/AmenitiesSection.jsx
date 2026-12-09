@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import {
   AnimatePresence,
   motion,
@@ -7,7 +7,6 @@ import {
   useScroll,
 } from 'motion/react'
 import { Globe3D } from './Globe3D'
-import { BirdLanding } from './BirdLanding'
 import './AmenitiesSection.css'
 
 const AMENITY_IMAGE_URL =
@@ -33,29 +32,9 @@ const LUXURY_EASE = [0.22, 1, 0.36, 1]
  * ExpandingSection on the Indus Valley homepage.
  */
 export function AmenitiesSection() {
-  const headerRef = useRef(null)
   const stageRef = useRef(null)
   const shouldReduceMotion = useReducedMotion()
   const [activeIndex, setActiveIndex] = useState(0)
-  const [hasBirdTriggered, setHasBirdTriggered] = useState(false)
-
-  useEffect(() => {
-    const header = headerRef.current
-    if (!header || hasBirdTriggered) return undefined
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setHasBirdTriggered(true)
-          observer.disconnect()
-        }
-      },
-      { threshold: 0.4 }
-    )
-
-    observer.observe(header)
-    return () => observer.disconnect()
-  }, [hasBirdTriggered])
 
   const { scrollYProgress } = useScroll({
     target: stageRef,
@@ -97,7 +76,12 @@ export function AmenitiesSection() {
       >
         <div className="amenities-showcase__rail" aria-hidden="true">
           <span className="amenities-showcase__rail-line" />
-          <span className="amenities-showcase__rail-diamond" />
+          <img
+            src="https://pub-b88455fc17c04e63a0f32324fc1620df.r2.dev/animations/WhatsApp%20Image%202026-12-09%20at%202.14.01%20PM.jpeg"
+            alt=""
+            className="amenities-showcase__rail-diamond"
+            decoding="async"
+          />
           <span className="amenities-showcase__rail-line" />
         </div>
 
@@ -170,7 +154,6 @@ export function AmenitiesSection() {
     >
       <div className="amenities-section__container">
         <motion.header
-          ref={headerRef}
           className="amenities-section__header"
           initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -179,10 +162,7 @@ export function AmenitiesSection() {
         >
           <p className="amenities-section__eyebrow">Curated Lifestyle</p>
           <h2 id="amenities-heading" className="amenities-section__heading">
-            Our Amenities at Indus Valle
-            <span className="amenities-heading__target-y">
-              y{hasBirdTriggered && <BirdLanding />}
-            </span>
+            Our Amenities at Indus Valley
           </h2>
         </motion.header>
       </div>
