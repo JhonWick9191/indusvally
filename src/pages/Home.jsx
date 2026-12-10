@@ -3,7 +3,7 @@ import Hero from '../components/Hero/Hero'
 import ExpandingSection from '../components/ExpandingSection/ExpandingSection'
 import CounterSection from '../components/CounterSection/CounterSection'
 import AmenitiesSection from '../components/AmenitiesSection/AmenitiesSection'
-// import { BackgroundCubesGrid } from '@/components/ui/background-cubes-grid'
+import DholeraMapSection from '../components/DholeraMapSection/DholeraMapSection'
 import './Home.css'
 
 /**
@@ -70,9 +70,7 @@ export function Home() {
       </div>
       <CounterSection />
       <AmenitiesSection />
-      <section className="home-page__cubes" aria-label="Interactive cubes grid">
-        {/* <BackgroundCubesGrid /> */}
-      </section>
+      <DholeraMapSection />
     </main>
   )
 }

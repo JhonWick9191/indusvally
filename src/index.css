@@ -1,5 +1,21 @@
 @import "tailwindcss";
 
+:root {
+  --section-heading-gap: clamp(28px, 3.6vw, 44px);
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --section-heading-gap: clamp(24px, 3.5vw, 34px);
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --section-heading-gap: 22px;
+  }
+}
+
 @layer base {
   *,
   *::before,

@@ -1,7 +1,10 @@
 .counter-section {
   position: relative;
   width: 100%;
-  background: linear-gradient(180deg, #ffffff 0%, #f6f3ee 100%);
+  background-image: url('https://www.indusvalleytherise.com/images/watermark.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   padding: clamp(56px, 7vw, 92px) clamp(20px, 4vw, 56px);
   overflow-x: clip;
 }
@@ -18,7 +21,7 @@
   align-items: center;
   text-align: center;
   max-width: 680px;
-  margin: 0 auto clamp(32px, 4.5vw, 52px);
+  margin: 0 auto var(--section-heading-gap);
 }
 
 .counter-section__eyebrow {
@@ -56,22 +59,13 @@
   gap: clamp(18px, 2.6vw, 34px);
 }
 
-@keyframes counter-gold-border-flow {
-  from {
-    transform: translate(-50%, -50%) rotate(0deg);
-  }
-  to {
-    transform: translate(-50%, -50%) rotate(360deg);
-  }
-}
-
 .counter-circle {
   position: relative;
   width: clamp(176px, 16.5vw, 218px);
   aspect-ratio: 1 / 1;
   border: none;
-  border-radius: 50%;
-  background-color: transparent;
+  border-radius: 0;
+  background-color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -80,39 +74,6 @@
   isolation: isolate;
   box-shadow: 0 10px 30px -18px rgba(24, 24, 27, 0.12);
   will-change: transform, opacity;
-}
-
-.counter-circle::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 240%;
-  aspect-ratio: 1 / 1;
-  z-index: -2;
-  background: conic-gradient(
-    from 0deg,
-    #8b692b 0deg,
-    #d4b680 55deg,
-    #f7e7b4 110deg,
-    #c69c4d 170deg,
-    #7d5d23 225deg,
-    #e6cc8f 290deg,
-    #f5e3ad 330deg,
-    #8b692b 360deg
-  );
-  transform: translate(-50%, -50%) rotate(0deg);
-  animation: counter-gold-border-flow 4.5s linear infinite;
-  will-change: transform;
-}
-
-.counter-circle::after {
-  content: '';
-  position: absolute;
-  inset: 2.5px;
-  z-index: -1;
-  border-radius: 50%;
-  background-color: #ffffff;
 }
 
 .counter-circle__inner {
@@ -127,7 +88,7 @@
 .counter-circle__number {
   color: #0c1e3c;
   font-family: "Google Sans", sans-serif;
-  font-size: clamp(1.9rem, 2.7vw, 2.5rem);
+  font-size: clamp(1.6rem, 2.25vw, 2.1rem);
   font-weight: 600;
   line-height: 1.05;
   letter-spacing: -0.02em;
@@ -169,7 +130,7 @@
   }
 
   .counter-section__header {
-    margin-bottom: 28px;
+    margin-bottom: var(--section-heading-gap);
   }
 
   .counter-section__eyebrow {
@@ -192,16 +153,12 @@
     padding: 12px;
   }
 
-  .counter-circle::after {
-    inset: 2px;
-  }
-
   .counter-circle__inner {
     gap: 6px;
   }
 
   .counter-circle__number {
-    font-size: clamp(1.5rem, 5.5vw, 1.9rem);
+    font-size: clamp(1.3rem, 4.8vw, 1.65rem);
   }
 
   .counter-circle__label {

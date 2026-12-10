@@ -13,16 +13,16 @@ const AMENITY_IMAGE_URL =
   'https://images.unsplash.com/photo-1779766342185-677b42fd175d?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
 
 const AMENITIES = [
-  { id: 'swimming-pool', number: '01', name: 'Swimming Pool' },
-  { id: 'club-house', number: '02', name: 'Club House' },
-  { id: 'multipurpose-hall', number: '03', name: 'Multipurpose Hall' },
-  { id: 'indoor-games', number: '04', name: 'Indoor Games' },
-  { id: 'meditation-garden', number: '05', name: 'Meditation Garden' },
-  { id: 'joggers-park', number: '06', name: 'Joggers Park' },
-  { id: 'kids-play-area', number: '07', name: "Kids' Play Area" },
-  { id: 'senior-seating', number: '08', name: 'Senior Seating' },
-  { id: 'temple', number: '09', name: 'Temple' },
-  { id: 'commercial-frontage', number: '10', name: 'Commercial Frontage' },
+  { id: 'swimming-pool', number: '01', name: 'Swimming Pool', theme: 'light' },
+  { id: 'club-house', number: '02', name: 'Club House', theme: 'dark' },
+  { id: 'multipurpose-hall', number: '03', name: 'Multipurpose Hall', theme: 'light' },
+  { id: 'indoor-games', number: '04', name: 'Indoor Games', theme: 'dark' },
+  { id: 'meditation-garden', number: '05', name: 'Meditation Garden', theme: 'light' },
+  { id: 'joggers-park', number: '06', name: 'Joggers Park', theme: 'dark' },
+  { id: 'kids-play-area', number: '07', name: "Kids' Play Area", theme: 'light' },
+  { id: 'senior-seating', number: '08', name: 'Senior Seating', theme: 'dark' },
+  { id: 'temple', number: '09', name: 'Temple', theme: 'light' },
+  { id: 'commercial-frontage', number: '10', name: 'Commercial Frontage', theme: 'dark' },
 ]
 
 const LUXURY_EASE = [0.22, 1, 0.36, 1]
@@ -41,13 +41,21 @@ export function AmenitiesSection() {
     offset: ['start start', 'end end'],
   })
 
-  // Update activeIndex only when the discrete amenity step changes
+  // Hold on Swimming Pool briefly so the section settles at its target position before animating
   useMotionValueEvent(scrollYProgress, 'change', (latest) => {
     if (shouldReduceMotion) return
-    const clamped = Math.min(0.9999, Math.max(0, latest))
+    const INITIAL_SETTLE = 0.08
+    if (latest <= INITIAL_SETTLE) {
+      setActiveIndex((prev) => (prev === 0 ? prev : 0))
+      return
+    }
+    const normalized = Math.min(
+      0.9999,
+      Math.max(0, (latest - INITIAL_SETTLE) / (1 - INITIAL_SETTLE))
+    )
     const nextIndex = Math.min(
       AMENITIES.length - 1,
-      Math.floor(clamped * AMENITIES.length)
+      Math.floor(normalized * AMENITIES.length)
     )
     setActiveIndex((prev) => (prev === nextIndex ? prev : nextIndex))
   })
@@ -57,9 +65,13 @@ export function AmenitiesSection() {
     const stage = stageRef.current
     if (!stage || shouldReduceMotion) return
 
+    const INITIAL_SETTLE = 0.08
     const stageTop = stage.getBoundingClientRect().top + window.scrollY
     const scrollable = Math.max(stage.offsetHeight - window.innerHeight, 1)
-    const targetProgress = (index + 0.35) / AMENITIES.length
+    const targetProgress =
+      index === 0
+        ? 0
+        : INITIAL_SETTLE + ((index + 0.35) / AMENITIES.length) * (1 - INITIAL_SETTLE)
     const targetY = stageTop + scrollable * targetProgress
 
     window.scrollTo({ top: targetY, behavior: 'smooth' })
@@ -146,32 +158,38 @@ export function AmenitiesSection() {
     </div>
   )
 
+  const SectionBody = (
+    <div className="amenities-section__container">
+      <motion.header
+        className="amenities-section__header"
+        initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.35 }}
+        transition={{ duration: shouldReduceMotion ? 0 : 0.75, ease: LUXURY_EASE }}
+      >
+        <p className="amenities-section__eyebrow">Curated Lifestyle</p>
+        <h2 id="amenities-heading" className="amenities-section__heading">
+          Our Amenities at Indus Valley
+        </h2>
+      </motion.header>
+
+      {ShowcaseContent}
+    </div>
+  )
+
   return (
     <section
       id="amenities"
-      className="amenities-section"
+      className={`amenities-section${
+        activeAmenity.theme === 'dark' ? ' amenities-section--dark' : ''
+      }`}
       aria-labelledby="amenities-heading"
     >
-      <div className="amenities-section__container">
-        <motion.header
-          className="amenities-section__header"
-          initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.35 }}
-          transition={{ duration: shouldReduceMotion ? 0 : 0.75, ease: LUXURY_EASE }}
-        >
-          <p className="amenities-section__eyebrow">Curated Lifestyle</p>
-          <h2 id="amenities-heading" className="amenities-section__heading">
-            Our Amenities at Indus Valley
-          </h2>
-        </motion.header>
-      </div>
-
       {shouldReduceMotion ? (
-        <div className="amenities-reduced-wrap">{ShowcaseContent}</div>
+        <div className="amenities-reduced-wrap">{SectionBody}</div>
       ) : (
         <div ref={stageRef} className="amenities-stage">
-          <div className="amenities-sticky">{ShowcaseContent}</div>
+          <div className="amenities-sticky">{SectionBody}</div>
         </div>
       )}
     </section>
