@@ -3,6 +3,7 @@ import Hero from '../components/Hero/Hero'
 import ExpandingSection from '../components/ExpandingSection/ExpandingSection'
 import CounterSection from '../components/CounterSection/CounterSection'
 import AmenitiesSection from '../components/AmenitiesSection/AmenitiesSection'
+import ConnectivitySection from '../components/ConnectivitySection/ConnectivitySection'
 import DholeraMapSection from '../components/DholeraMapSection/DholeraMapSection'
 import './Home.css'
 
@@ -70,6 +71,7 @@ export function Home() {
       </div>
       <CounterSection />
       <AmenitiesSection />
+      <ConnectivitySection />
       <DholeraMapSection />
     </main>
   )

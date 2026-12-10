@@ -1,0 +1,347 @@
+.connectivity-section {
+  position: relative;
+  width: 100%;
+  background-color: #ffffff;
+  padding: clamp(64px, 8vw, 112px) clamp(20px, 4vw, 48px);
+  overflow-x: clip;
+}
+
+.connectivity-section__container {
+  width: 100%;
+  max-width: 1224px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: clamp(32px, 4.5vw, 64px);
+}
+
+/* LEFT SIDE – Content */
+.connectivity-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 16px;
+}
+
+.connectivity-content__eyebrow {
+  margin: 0;
+  color: #5318eb;
+  font-family: "Google Sans", sans-serif;
+  font-size: clamp(0.8125rem, 0.95vw, 0.9375rem);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.connectivity-content__heading {
+  margin: 0;
+  color: #0c021c;
+  font-family: "Google Sans", sans-serif;
+  font-size: clamp(1.95rem, 3.2vw, 2.95rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.connectivity-content__description {
+  margin: 4px 0 0;
+  max-width: 44ch;
+  color: #363636;
+  font-family: "Google Sans", sans-serif;
+  font-size: clamp(0.95rem, 1.1vw, 1.0625rem);
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.connectivity-content__subblock {
+  margin-top: 12px;
+  padding-top: 20px;
+  border-top: 1px solid #ebe3fe;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 44ch;
+}
+
+.connectivity-content__subheading {
+  margin: 0;
+  color: #0c021c;
+  font-family: "Google Sans", sans-serif;
+  font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.connectivity-content__subdescription {
+  margin: 0;
+  color: #666666;
+  font-family: "Google Sans", sans-serif;
+  font-size: clamp(0.9rem, 1vw, 0.98rem);
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+/* RIGHT SIDE – Interactive 3D Gujarat Connectivity Stage */
+.connectivity-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(480px, 66vh, 640px);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.connectivity-canvas {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.connectivity-canvas.is-dragging {
+  cursor: grabbing;
+}
+
+.connectivity-overlays,
+.connectivity-vehicles,
+.connectivity-badges {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* GUJARAT Map Label */
+.connectivity-gujarat-title {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(0.85rem, 1.25vw, 1.15rem);
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #634922;
+  text-shadow: 0 1px 4px rgba(255, 255, 255, 0.7);
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+
+/* City Dots & Labels */
+.connectivity-city {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity;
+}
+
+.connectivity-city__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: 2px solid #172554;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+  flex-shrink: 0;
+}
+
+.connectivity-city.is-hub .connectivity-city__dot {
+  width: 14px;
+  height: 14px;
+  background-color: #172554;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(23, 37, 84, 0.45);
+}
+
+.connectivity-city__label {
+  position: absolute;
+  font-family: "Google Sans", sans-serif;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #172554;
+  text-shadow:
+    0 1px 3px rgba(255, 255, 255, 0.9),
+    0 0 6px rgba(255, 255, 255, 0.85);
+  white-space: nowrap;
+}
+
+.connectivity-city.is-hub .connectivity-city__label {
+  font-size: clamp(0.76rem, 0.95vw, 0.9rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #172554;
+}
+
+.connectivity-city--top .connectivity-city__label {
+  bottom: 100%;
+  margin-bottom: 4px;
+}
+
+.connectivity-city--bottom .connectivity-city__label {
+  top: 100%;
+  margin-top: 4px;
+}
+
+.connectivity-city--right .connectivity-city__label {
+  left: 100%;
+  margin-left: 7px;
+}
+
+/* Moving Vehicles Along Routes */
+.connectivity-moving-vehicle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #172554;
+  border: 1.5px solid #c5ad7d;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(23, 37, 84, 0.25);
+  will-change: transform, opacity;
+  z-index: 4;
+}
+
+.connectivity-moving-vehicle.is-active {
+  background-color: #172554;
+  color: #e5d3a6;
+  border-color: #e5d3a6;
+  scale: 1.15;
+}
+
+/* 4 Navy & Gold Endpoint Badges matching reference image */
+.connectivity-badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: auto;
+  width: clamp(42px, 4.2vw, 50px);
+  height: clamp(42px, 4.2vw, 50px);
+  border-radius: 50%;
+  background-color: #172554;
+  border: 3px solid #e3d1a3;
+  color: #e3d1a3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(23, 37, 84, 0.28);
+  transition:
+    scale 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+  will-change: transform, opacity;
+  z-index: 6;
+}
+
+.connectivity-badge:hover,
+.connectivity-badge:focus-visible,
+.connectivity-badge.is-active {
+  scale: 1.14;
+  border-color: #ffffff;
+  box-shadow: 0 12px 26px rgba(23, 37, 84, 0.42);
+  outline: none;
+  z-index: 9;
+}
+
+/* Active Route Pill */
+.connectivity-route-pill {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #e3d1a3;
+  box-shadow: 0 10px 26px rgba(23, 37, 84, 0.14);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease;
+  white-space: nowrap;
+}
+
+.connectivity-route-pill.is-visible {
+  opacity: 1;
+}
+
+.connectivity-route-pill__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.connectivity-route-pill__mode {
+  font-family: "Google Sans", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #172554;
+}
+
+.connectivity-route-pill__title {
+  font-family: "Google Sans", sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #363636;
+}
+
+/* Tablet */
+@media (max-width: 1023px) {
+  .connectivity-section__container {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .connectivity-stage {
+    height: 460px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 639px) {
+  .connectivity-section {
+    padding: 48px 16px;
+  }
+
+  .connectivity-stage {
+    height: 380px;
+  }
+
+  .connectivity-badge {
+    width: 36px;
+    height: 36px;
+    border-width: 2.5px;
+  }
+
+  .connectivity-moving-vehicle {
+    width: 22px;
+    height: 22px;
+  }
+
+  .connectivity-city__label {
+    font-size: 0.56rem;
+  }
+
+  .connectivity-route-pill {
+    max-width: calc(100% - 24px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
