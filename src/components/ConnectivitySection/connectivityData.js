@@ -137,7 +137,7 @@ export const CONNECTIVITY_ROUTES = [
     ],
     elevations: [0.58, 1.45, 1.55, 0.72],
     badgeUV: [59.0, 11.5],
-    color: '#c5ad7d',
+    color: '#ff7eb9',
   },
   {
     id: 'road',
@@ -151,7 +151,7 @@ export const CONNECTIVITY_ROUTES = [
     ],
     elevations: [0.56, 0.56, 0.56, 0.62],
     badgeUV: [77.5, 33.0],
-    color: '#c5ad7d',
+    color: '#18181b',
   },
   {
     id: 'rail',
@@ -165,7 +165,7 @@ export const CONNECTIVITY_ROUTES = [
     ],
     elevations: [0.56, 0.56, 0.56, 0.62],
     badgeUV: [74.5, 64.5],
-    color: '#c5ad7d',
+    color: '#cb8cf5',
   },
   {
     id: 'sea',
@@ -179,6 +179,6 @@ export const CONNECTIVITY_ROUTES = [
     ],
     elevations: [0.58, 0.58, 0.52, 0.56],
     badgeUV: [22.0, 80.0],
-    color: '#8b692b',
+    color: '#64c8f0',
   },
 ]

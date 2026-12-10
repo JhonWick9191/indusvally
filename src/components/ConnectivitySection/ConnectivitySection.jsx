@@ -4,6 +4,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import {
   CITIES,
   CONNECTIVITY_ROUTES,
+  DHOLERA_UV,
   GULF_KHAMBHAT_UV,
   GULF_KUTCH_UV,
   GUJARAT_LABEL_UV,
@@ -26,67 +27,6 @@ function createPolygonShape(uvPoints) {
 function uvToWorldVec(uv, y = 0.54) {
   const [x, mapY] = uvToMapXY(uv)
   return new THREE.Vector3(x, y, -mapY)
-}
-
-/**
- * Generates a procedural topographic terrain texture matching the
- * warm sand, olive-sage, and lush green highlands of the Gujarat reference map.
- */
-function createGujaratTopographyTexture() {
-  const canvas = document.createElement('canvas')
-  canvas.width = 1024
-  canvas.height = 1024
-  const ctx = canvas.getContext('2d')
-
-  // Base warm olive-sage gradient (sand-olive west -> lush green east)
-  const bgGrad = ctx.createLinearGradient(0, 0, 1024, 900)
-  bgGrad.addColorStop(0, '#d5d494')
-  bgGrad.addColorStop(0.45, '#c4cf7d')
-  bgGrad.addColorStop(0.78, '#9ec05a')
-  bgGrad.addColorStop(1, '#7ea846')
-  ctx.fillStyle = bgGrad
-  ctx.fillRect(0, 0, 1024, 1024)
-
-  // Soft topographic elevation patches
-  const patches = [
-    { x: 260, y: 310, r: 220, color: 'rgba(235, 224, 168, 0.55)' }, // Kutch desert-sand
-    { x: 340, y: 580, r: 190, color: 'rgba(220, 212, 145, 0.45)' }, // Saurashtra plains
-    { x: 740, y: 420, r: 240, color: 'rgba(130, 178, 68, 0.5)' },   // East hills
-    { x: 650, y: 740, r: 210, color: 'rgba(104, 158, 52, 0.55)' },  // South Gujarat green
-    { x: 520, y: 480, r: 160, color: 'rgba(208, 214, 134, 0.4)' },  // Central plains
-  ]
-  patches.forEach((p) => {
-    const g = ctx.createRadialGradient(p.x, p.y, 10, p.x, p.y, p.r)
-    g.addColorStop(0, p.color)
-    g.addColorStop(1, 'rgba(255,255,255,0)')
-    ctx.fillStyle = g
-    ctx.fillRect(0, 0, 1024, 1024)
-  })
-
-  // Subtle river / drainage lines
-  ctx.strokeStyle = 'rgba(116, 168, 198, 0.42)'
-  ctx.lineWidth = 2.2
-  const rivers = [
-    [[510, 560], [540, 440], [580, 310], [640, 190]], // Sabarmati
-    [[530, 570], [620, 510], [710, 430], [820, 360]], // Mahi
-    [[560, 660], [650, 620], [750, 580], [830, 560]], // Narmada
-    [[580, 770], [660, 750], [740, 730]],             // Tapi
-    [[470, 630], [390, 570], [310, 560]],             // Saurashtra stream
-  ]
-  rivers.forEach((pts) => {
-    ctx.beginPath()
-    pts.forEach(([x, y], i) => {
-      if (i === 0) ctx.moveTo(x, y)
-      else ctx.lineTo(x, y)
-    })
-    ctx.stroke()
-  })
-
-  const texture = new THREE.CanvasTexture(canvas)
-  texture.colorSpace = THREE.SRGBColorSpace
-  texture.wrapS = THREE.ClampToEdgeWrapping
-  texture.wrapT = THREE.ClampToEdgeWrapping
-  return texture
 }
 
 function BadgeIcon({ id }) {
@@ -167,6 +107,8 @@ function MovingVehicleIcon({ id }) {
  * Interactive 3D Gujarat Connectivity Section placed directly below AmenitiesSection.
  */
 export function ConnectivitySection() {
+  const sectionRef = useRef(null)
+  const archRef = useRef(null)
   const mountRef = useRef(null)
   const badgeRefs = useRef({})
   const vehicleRefs = useRef({})
@@ -183,6 +125,51 @@ export function ConnectivitySection() {
   const setRouteSelection = useCallback((id) => {
     activeRouteIdRef.current = id
     setActiveRouteId(id)
+  }, [])
+
+  // Pitch.com Solutions scroll-based oval arch reveal (rotateX 86deg -> 0deg)
+  useEffect(() => {
+    const section = sectionRef.current
+    const arch = archRef.current
+    if (!section || !arch) return undefined
+
+    const reducedMotion =
+      window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false
+    if (reducedMotion) {
+      arch.style.transform = 'perspective(1200px) rotateX(0deg) scaleX(1.06)'
+      return undefined
+    }
+
+    let rafId = null
+    const updateArch = () => {
+      rafId = null
+      const rect = section.getBoundingClientRect()
+      const vh = window.innerHeight || 900
+      // Starts unfolding as the section enters the bottom of the viewport
+      const raw = (vh - rect.top) / (vh * 0.72)
+      const progress = Math.min(1, Math.max(0, raw))
+      const eased = 1 - Math.pow(1 - progress, 3)
+      const deg = 82 * (1 - eased)
+      const scaleX = 0.86 + 0.2 * eased
+      arch.style.transform = `perspective(1200px) rotateX(${deg.toFixed(
+        2
+      )}deg) scaleX(${scaleX.toFixed(4)})`
+    }
+
+    const onScroll = () => {
+      if (rafId !== null) return
+      rafId = window.requestAnimationFrame(updateArch)
+    }
+
+    updateArch()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll, { passive: true })
+
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
   }, [])
 
   useEffect(() => {
@@ -205,30 +192,36 @@ export function ConnectivitySection() {
     renderer.setSize(width, height)
     renderer.outputColorSpace = THREE.SRGBColorSpace
     renderer.toneMapping = THREE.ACESFilmicToneMapping
-    renderer.toneMappingExposure = 1.05
+    renderer.toneMappingExposure = 1.06
     renderer.shadowMap.enabled = true
     renderer.shadowMap.type = THREE.PCFSoftShadowMap
     container.appendChild(renderer.domElement)
 
-    // Lighting
-    const hemiLight = new THREE.HemisphereLight(0xfffdf8, 0xd8dee9, 1.15)
+    // Exact Dholera SIR Development Plan lighting & shading
+    const hemiLight = new THREE.HemisphereLight(0xfffdf8, 0xd8dee9, 1.05)
     scene.add(hemiLight)
 
-    const keyLight = new THREE.DirectionalLight(0xfff9ee, 1.3)
-    keyLight.position.set(8, 18, 10)
+    const keyLight = new THREE.DirectionalLight(0xfff9ee, 1.45)
+    keyLight.position.set(10, 18, 11)
     keyLight.castShadow = true
-    keyLight.shadow.mapSize.width = 1024
-    keyLight.shadow.mapSize.height = 1024
-    keyLight.shadow.camera.left = -12
-    keyLight.shadow.camera.right = 12
-    keyLight.shadow.camera.top = 12
-    keyLight.shadow.camera.bottom = -12
+    keyLight.shadow.mapSize.width = 2048
+    keyLight.shadow.mapSize.height = 2048
+    keyLight.shadow.camera.near = 2
+    keyLight.shadow.camera.far = 45
+    keyLight.shadow.camera.left = -11
+    keyLight.shadow.camera.right = 11
+    keyLight.shadow.camera.top = 11
+    keyLight.shadow.camera.bottom = -11
     keyLight.shadow.bias = -0.0006
     scene.add(keyLight)
 
+    const fillLight = new THREE.DirectionalLight(0xdbeafe, 0.45)
+    fillLight.position.set(-10, 8, -9)
+    scene.add(fillLight)
+
     const shadowPlane = new THREE.Mesh(
       new THREE.PlaneGeometry(40, 40),
-      new THREE.ShadowMaterial({ opacity: 0.1 })
+      new THREE.ShadowMaterial({ opacity: 0.16 })
     )
     shadowPlane.rotation.x = -Math.PI / 2
     shadowPlane.position.y = -0.01
@@ -239,35 +232,20 @@ export function ConnectivitySection() {
     mapGroup.scale.setScalar(0.76)
     scene.add(mapGroup)
 
-    // 1. Extruded 3D Gujarat Map with Topographic Texture
+    // 1. Extruded 3D Gujarat Map matching DholeraMapSection #e6ebf0 base plinth
     const gujaratShape = createPolygonShape(GUJARAT_POLYGON_UV)
     const gujaratGeom = new THREE.ExtrudeGeometry(gujaratShape, {
-      depth: 0.45,
+      depth: 0.42,
       bevelEnabled: true,
-      bevelThickness: 0.04,
-      bevelSize: 0.03,
+      bevelThickness: 0.045,
+      bevelSize: 0.035,
       bevelSegments: 2,
     })
 
-    // Normalize UVs across Gujarat bounding box so the procedural terrain maps cleanly
-    gujaratGeom.computeBoundingBox()
-    const bbox = gujaratGeom.boundingBox
-    const sizeX = bbox.max.x - bbox.min.x || 1
-    const sizeY = bbox.max.y - bbox.min.y || 1
-    const posAttr = gujaratGeom.attributes.position
-    const uvAttr = gujaratGeom.attributes.uv
-    for (let i = 0; i < posAttr.count; i++) {
-      const px = posAttr.getX(i)
-      const py = posAttr.getY(i)
-      uvAttr.setXY(i, (px - bbox.min.x) / sizeX, (py - bbox.min.y) / sizeY)
-    }
-    uvAttr.needsUpdate = true
-
-    const topoTexture = createGujaratTopographyTexture()
     const gujaratMat = new THREE.MeshStandardMaterial({
-      map: topoTexture,
-      roughness: 0.72,
-      metalness: 0.04,
+      color: '#e6ebf0',
+      roughness: 0.78,
+      metalness: 0.03,
     })
     const gujaratMesh = new THREE.Mesh(gujaratGeom, gujaratMat)
     gujaratMesh.rotation.x = -Math.PI / 2
@@ -275,11 +253,36 @@ export function ConnectivitySection() {
     gujaratMesh.receiveShadow = true
     mapGroup.add(gujaratMesh)
 
-    // 2. Gulf of Kutch & Gulf of Khambhat Blue Water Inlets
+    // Crisp architectural edge outline matching DholeraMapSection
+    const gujaratEdges = new THREE.LineSegments(
+      new THREE.EdgesGeometry(gujaratGeom, 35),
+      new THREE.LineBasicMaterial({
+        color: '#18181b',
+        transparent: true,
+        opacity: 0.32,
+      })
+    )
+    gujaratMesh.add(gujaratEdges)
+
+    // Dholera Hub plinth highlight matching Activation Area #0b3bf5
+    const hubPos = uvToWorldVec(DHOLERA_UV, 0.46)
+    const hubMarker = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.32, 0.36, 0.18, 32),
+      new THREE.MeshStandardMaterial({
+        color: '#0b3bf5',
+        roughness: 0.45,
+        metalness: 0.06,
+      })
+    )
+    hubMarker.position.copy(hubPos)
+    hubMarker.castShadow = true
+    mapGroup.add(hubMarker)
+
+    // 2. Gulf of Kutch & Gulf of Khambhat Water Inlets matching Sky Blue #64c8f0
     const waterMat = new THREE.MeshStandardMaterial({
-      color: '#9bcbe8',
-      roughness: 0.3,
-      metalness: 0.08,
+      color: '#64c8f0',
+      roughness: 0.45,
+      metalness: 0.06,
     })
     ;[GULF_KUTCH_UV, GULF_KHAMBHAT_UV].forEach((waterUV) => {
       const wGeom = new THREE.ExtrudeGeometry(createPolygonShape(waterUV), {
@@ -513,7 +516,6 @@ export function ConnectivitySection() {
       controls.removeEventListener('start', onStart)
       controls.removeEventListener('end', onEnd)
       controls.dispose()
-      topoTexture.dispose()
       renderer.dispose()
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement)
@@ -523,10 +525,16 @@ export function ConnectivitySection() {
 
   return (
     <section
+      ref={sectionRef}
       id="connectivity"
       className="connectivity-section"
       aria-labelledby="connectivity-heading"
     >
+      {/* Top Oval Scroll-Reveal Arch matching Pitch.com Solutions */}
+      <div className="connectivity-arch-wrap" aria-hidden="true">
+        <div ref={archRef} className="connectivity-arch" />
+      </div>
+
       <div className="connectivity-section__container">
         {/* LEFT SIDE – Content */}
         <div className="connectivity-content">
