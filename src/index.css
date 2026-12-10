@@ -2,6 +2,18 @@
 
 :root {
   --section-heading-gap: clamp(28px, 3.6vw, 44px);
+  --pitch-bg-white: #ffffff;
+  --pitch-bg-soft: #f9f6ff;
+  --pitch-bg-tint: #f4f0ff;
+  --pitch-bg-lavender: #ebe3fe;
+  --pitch-dark: #280f62;
+  --pitch-ink: #0c021c;
+  --pitch-body: #363636;
+  --pitch-muted: #666666;
+  --pitch-accent: #5318eb;
+  --pitch-accent-soft: #c6a5ff;
+  --pitch-border: rgba(40, 15, 98, 0.12);
+  --pitch-container-max: 1224px;
 }
 
 @media (max-width: 1023px) {
@@ -28,7 +40,8 @@
     margin: 0;
     padding: 0;
     min-height: 100%;
-    background-color: #ffffff;
+    background-color: var(--pitch-bg-white);
+    color: var(--pitch-ink);
     font-family: "Google Sans", sans-serif;
     font-optical-sizing: auto;
     font-style: normal;
@@ -46,7 +59,8 @@
   h6 {
     font-family: "Google Sans", sans-serif;
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
+    color: var(--pitch-ink);
   }
 
   p,

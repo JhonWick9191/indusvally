@@ -35,7 +35,20 @@
   );
   border-bottom-left-radius: 0;
   border-bottom-right-radius: 0;
-  background-color: #f6f3ee;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(110, 53, 232, 0) 48%,
+      rgba(207, 180, 252, 0.55) 70%,
+      #ffffff 94%,
+      #ffffff 100%
+    ),
+    linear-gradient(
+      90deg,
+      #6e35e8 0%,
+      #8b55f2 50%,
+      #7c44ec 100%
+    );
   border: none;
   box-shadow: none;
   overflow: hidden;
@@ -45,10 +58,10 @@
 
 .expanding-section__inner {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1224px;
   height: 100%;
   margin: 0 auto;
-  padding: clamp(92px, 14dvh, 140px) clamp(24px, 5vw, 64px)
+  padding: clamp(92px, 14dvh, 140px) clamp(24px, 5vw, 48px)
     clamp(40px, 6dvh, 72px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
@@ -84,43 +97,43 @@
 .expanding-section__content {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: clamp(16px, 2.2dvh, 24px);
-  text-align: left;
+  text-align: center;
 }
 
 .expanding-section__heading {
   text-align: center;
   margin: 0;
-  color: #18181b;
+  color: #ffffff;
   font-family: "Google Sans", sans-serif;
   font-optical-sizing: auto;
   font-style: normal;
   font-variation-settings: "GRAD" 0;
-  font-size: clamp(1.85rem, 3.4vw, 3.1rem);
+  font-size: clamp(2rem, 3.6vw, 3.35rem);
   font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
 }
 
 .expanding-section__description {
   text-align: center;
   margin: 0;
   max-width: 56ch;
-  color: #464440;
+  color: rgba(255, 255, 255, 0.92);
   font-family: "Google Sans", sans-serif;
   font-optical-sizing: auto;
   font-style: normal;
   font-variation-settings: "GRAD" 0;
-  font-size: clamp(0.95rem, 1.18vw, 1.09375rem);
+  font-size: clamp(0.95rem, 1.18vw, 1.125rem);
   font-weight: 400;
-  line-height: 1.85;
+  line-height: 1.65;
   letter-spacing: -0.01em;
 }
 
 .expanding-section__supporting {
   margin: 4px 0 0;
-  color: #7c6742;
+  color: #ffffff;
   font-family: "Google Sans", sans-serif;
   font-optical-sizing: auto;
   font-style: normal;
@@ -135,16 +148,7 @@
   width: 100%;
   display: flex;
   justify-content: center;
-  padding-top: clamp(6px, 1.2dvh, 12px);
-}
-
-@keyframes gold-border-flow {
-  from {
-    transform: translate(-50%, -50%) rotate(0deg);
-  }
-  to {
-    transform: translate(-50%, -50%) rotate(360deg);
-  }
+  padding-top: clamp(8px, 1.4dvh, 14px);
 }
 
 .expanding-section__button {
@@ -152,61 +156,25 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 13px 36px;
+  padding: 14px 32px;
   border: none;
   border-radius: 999px;
-  background-color: transparent;
-  color: #18181b;
+  background-color: #280f62;
+  color: #ffffff;
   font-family: "Google Sans", sans-serif;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   cursor: pointer;
-  overflow: hidden;
-  isolation: isolate;
+  transition:
+    background-color 200ms ease,
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.expanding-section__button::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 240%;
-  aspect-ratio: 1 / 1;
-  z-index: -2;
-  background: conic-gradient(
-    from 0deg,
-    #8b692b 0deg,
-    #d4b680 55deg,
-    #f7e7b4 110deg,
-    #c69c4d 170deg,
-    #7d5d23 225deg,
-    #e6cc8f 290deg,
-    #f5e3ad 330deg,
-    #8b692b 360deg
-  );
-  transform: translate(-50%, -50%) rotate(0deg);
-  animation: gold-border-flow 4.5s linear infinite;
-  will-change: transform;
-}
-
-.expanding-section__button::after {
-  content: '';
-  position: absolute;
-  inset: 1.5px;
-  z-index: -1;
-  border-radius: 999px;
-  background-color: #f6f3ee;
-  transition: background-color 240ms ease;
-}
-
-.expanding-section__button:hover::after,
-.expanding-section__button:focus-visible::after {
-  background-color: #efe9de;
-}
-
+.expanding-section__button:hover,
 .expanding-section__button:focus-visible {
+  background-color: #5318eb;
+  transform: translateY(-1px);
   outline: none;
 }
 

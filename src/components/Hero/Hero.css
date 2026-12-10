@@ -23,9 +23,9 @@
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(0, 0, 0, 0.42) 0%,
-    rgba(0, 0, 0, 0.14) 45%,
-    rgba(0, 0, 0, 0.32) 100%
+    rgba(12, 2, 28, 0.44) 0%,
+    rgba(40, 15, 98, 0.16) 48%,
+    rgba(12, 2, 28, 0.38) 100%
   );
   pointer-events: none;
 }
@@ -50,27 +50,27 @@
 
 .hero__heading {
   margin: 0;
-  color: #faf8f5;
+  color: #ffffff;
   font-family: "Google Sans", sans-serif;
   font-optical-sizing: auto;
   font-style: normal;
   font-variation-settings: "GRAD" 0;
-  font-size: clamp(2.125rem, 4.6vw, 4rem);
+  font-size: clamp(2.25rem, 5vw, 4.35rem);
   font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.01em;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
 }
 
 .hero__tagline {
   margin: 0;
-  color: rgba(250, 248, 245, 0.88);
+  color: rgba(255, 255, 255, 0.9);
   font-family: "Google Sans", sans-serif;
   font-optical-sizing: auto;
   font-style: normal;
   font-variation-settings: "GRAD" 0;
-  font-size: clamp(0.875rem, 1.3vw, 1.0625rem);
+  font-size: clamp(0.875rem, 1.25vw, 1.0625rem);
   font-weight: 400;
-  line-height: 1.65;
-  letter-spacing: 0.08em;
+  line-height: 1.6;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }

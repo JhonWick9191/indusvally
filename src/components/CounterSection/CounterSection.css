@@ -1,18 +1,31 @@
 .counter-section {
   position: relative;
   width: 100%;
-  background-image: url('https://www.indusvalleytherise.com/images/watermark.jpg');
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  background-image: linear-gradient(
+      rgba(255, 255, 255, 0.86),
+      rgba(255, 255, 255, 0.86)
+    ),
+    url('https://www.indusvalleytherise.com/images/watermark.jpg');
   background-size: cover;
-  background-position: center;
+  background-position: center center;
   background-repeat: no-repeat;
-  padding: clamp(56px, 7vw, 92px) clamp(20px, 4vw, 56px);
+  padding: clamp(96px, 11vw, 140px) clamp(20px, 4vw, 48px);
   overflow-x: clip;
 }
 
 .counter-section__container {
   width: 100%;
-  max-width: 1240px;
+  max-width: 1224px;
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
 .counter-section__header {
@@ -26,7 +39,7 @@
 
 .counter-section__eyebrow {
   margin: 0 0 8px;
-  color: #7c6742;
+  color: #5318eb;
   font-family: "Google Sans", sans-serif;
   font-optical-sizing: auto;
   font-style: normal;
@@ -40,20 +53,22 @@
 
 .counter-section__heading {
   margin: 0;
-  color: #18181b;
+  color: #0c021c;
   font-family: "Google Sans", sans-serif;
   font-optical-sizing: auto;
   font-style: normal;
   font-variation-settings: "GRAD" 0;
-  font-size: clamp(1.85rem, 3.2vw, 2.95rem);
+  font-size: clamp(2rem, 3.4vw, 3.15rem);
   font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.03em;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
 }
 
 .counter-section__grid {
+  width: 100%;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  justify-content: center;
   justify-items: center;
   align-items: center;
   gap: clamp(18px, 2.6vw, 34px);
@@ -63,20 +78,22 @@
   position: relative;
   width: clamp(176px, 16.5vw, 218px);
   aspect-ratio: 1 / 1;
+  margin: 0 auto;
   border: none;
   border-radius: 0;
-  background-color: #ffffff;
+  background-color: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: clamp(16px, 1.8vw, 22px);
   overflow: hidden;
   isolation: isolate;
-  box-shadow: 0 10px 30px -18px rgba(24, 24, 27, 0.12);
+  box-shadow: none;
   will-change: transform, opacity;
 }
 
 .counter-circle__inner {
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -86,22 +103,22 @@
 }
 
 .counter-circle__number {
-  color: #0c1e3c;
+  color: #0c021c;
   font-family: "Google Sans", sans-serif;
-  font-size: clamp(1.6rem, 2.25vw, 2.1rem);
-  font-weight: 600;
+  font-size: clamp(1.75rem, 2.5vw, 2.35rem);
+  font-weight: 700;
   line-height: 1.05;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
 }
 
 .counter-circle__label {
   margin: 0;
-  color: #3a3d45;
+  color: #666666;
   font-family: "Google Sans", sans-serif;
-  font-size: clamp(0.72rem, 0.82vw, 0.8rem);
+  font-size: clamp(0.75rem, 0.85vw, 0.85rem);
   font-weight: 500;
-  line-height: 1.38;
+  line-height: 1.45;
   letter-spacing: -0.005em;
   max-width: 21ch;
 }
@@ -126,7 +143,7 @@
 /* Mobile */
 @media (max-width: 599px) {
   .counter-section {
-    padding: 48px 16px;
+    padding: 72px 16px;
   }
 
   .counter-section__header {

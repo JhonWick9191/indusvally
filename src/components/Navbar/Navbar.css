@@ -6,10 +6,12 @@
   left: 0;
   right: 0;
   width: 100%;
-  color: rgba(255, 255, 255, 0.92);
+  color: #ffffff;
+  border: none;
+  box-shadow: none;
 }
 
-/* Initial navbar: strictly transparent over hero video, no border or shadow */
+/* Initial navbar: 100% transparent at top of page, no border or shadow */
 .navbar--initial {
   position: absolute;
   top: 0;
@@ -18,7 +20,7 @@
   border: none;
   box-shadow: none;
   opacity: 1;
-  transition: opacity 180ms ease;
+  transition: opacity 220ms ease, background-color 260ms ease;
 }
 
 .navbar--initial-hidden {
@@ -26,14 +28,15 @@
   pointer-events: none;
 }
 
-/* Sticky navbar: slides down smoothly when scrolling */
+/* Sticky navbar: exact Pitch.com #280f62 background, no border or shadow */
 .navbar--sticky {
   position: fixed;
   top: 0;
   z-index: 40;
-  background-color: #ffffff;
-  color: #000000;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  background-color: #280f62;
+  color: #ffffff;
+  border: none;
+  box-shadow: none;
   transform: translateY(-100%);
   opacity: 0;
   visibility: hidden;
@@ -59,9 +62,9 @@
 /* Equal 1fr side tracks keep the center logo genuinely centered */
 .navbar__inner {
   width: 100%;
-  max-width: 1440px;
+  max-width: 1224px;
   margin: 0 auto;
-  padding: 6px clamp(16px, 3vw, 48px);
+  padding: 10px clamp(16px, 3vw, 24px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
@@ -95,15 +98,15 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 4px 0;
+  padding: 6px 2px;
   background: transparent;
   border: none;
-  color: rgba(255, 255, 255, 0.92);
+  color: #ffffff;
   font-family: "Google Sans", sans-serif;
-  font-size: 13.5px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  line-height: 1.2;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
@@ -112,7 +115,7 @@
 
 .navbar__link:hover,
 .navbar__link:focus-visible {
-  color: #ffffff;
+  color: #c6a5ff;
   opacity: 1;
 }
 
@@ -132,32 +135,32 @@
 .navbar--sticky .navbar__link,
 .navbar--sticky .navbar__button,
 .navbar--sticky .navbar__menu-toggle {
-  color: #000000;
+  color: #ffffff;
 }
 
 .navbar--sticky .navbar__link:hover,
 .navbar--sticky .navbar__link:focus-visible,
 .navbar--sticky .navbar__button:hover,
 .navbar--sticky .navbar__button:focus-visible {
-  color: #000000;
-  opacity: 0.72;
+  color: #c6a5ff;
+  opacity: 1;
 }
 
 .navbar__button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 4px 0;
+  padding: 6px 2px;
   background: transparent;
   border: none;
   outline: none;
   border-radius: 0;
-  color: rgba(255, 255, 255, 0.92);
+  color: #ffffff;
   font-family: "Google Sans", sans-serif;
-  font-size: 13.5px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  line-height: 1.2;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
   white-space: nowrap;
   cursor: pointer;
   transition: color 180ms ease, opacity 180ms ease;
@@ -169,7 +172,7 @@
   background: transparent;
   border: none;
   outline: none;
-  color: #ffffff;
+  color: #c6a5ff;
 }
 
 .navbar__logo-link {
@@ -209,10 +212,10 @@
   right: 16px;
   z-index: 45;
   padding: 18px 20px;
-  background-color: #ffffff;
-  border: 1px solid rgba(24, 24, 27, 0.1);
-  border-radius: 8px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+  background-color: #280f62;
+  border: 1px solid rgba(198, 165, 255, 0.22);
+  border-radius: 16px;
+  box-shadow: 0 16px 36px rgba(12, 2, 28, 0.28);
   opacity: 0;
   transform: translateY(-8px);
   visibility: hidden;
@@ -250,18 +253,18 @@
   padding: 4px 0;
   background: transparent;
   border: none;
-  color: #000000;
+  color: #ffffff;
   font-family: "Google Sans", sans-serif;
   font-size: 14.5px;
   font-weight: 600;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.01em;
   text-decoration: none;
   cursor: pointer;
 }
 
 .navbar__mobile-button {
   margin-top: 2px;
-  color: #000000;
+  color: #ffffff;
 }
 
 @media (max-width: 1023px) {
