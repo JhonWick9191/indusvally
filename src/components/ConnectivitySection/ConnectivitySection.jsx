@@ -134,7 +134,7 @@ export function ConnectivitySection() {
 
     const scene = new THREE.Scene()
     const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100)
-    camera.position.set(0.2, 13.8, 9.6)
+    camera.position.set(0, 15.8, 2.2)
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -306,7 +306,7 @@ export function ConnectivitySection() {
     controls.enableRotate = true
     controls.enableZoom = false
     controls.enablePan = false
-    controls.minPolarAngle = 0.18
+    controls.minPolarAngle = 0.08
     controls.maxPolarAngle = Math.PI / 2.25
     controls.target.set(0, 0.35, 0)
     controls.update()

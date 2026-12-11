@@ -4,9 +4,10 @@
   background: linear-gradient(
     180deg,
     #ffffff 0%,
-    #fbf2ea 22%,
-    #eed6c2 50%,
-    #fbf2ea 78%,
+    #fefbf7 12%,
+    #faf0e6 28%,
+    #fcf5ed 56%,
+    #fefbf7 82%,
     #ffffff 100%
   );
   padding: clamp(56px, 7vw, 96px) clamp(16px, 3vw, 40px);

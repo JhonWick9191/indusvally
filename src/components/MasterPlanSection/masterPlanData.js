@@ -1,0 +1,82 @@
+export const LEGEND_ITEMS = [
+  {
+    id: 'future-expansion',
+    label: 'FUTURE EXPANSION',
+    color: '#6E9B34',
+    detail: 'Reserved green land parcels planned for upcoming development phases.',
+    anchor: [-2.85, 0.95, 0.05],
+  },
+  {
+    id: 'phase-1',
+    label: 'PHASE 1',
+    color: '#F5B727',
+    detail: 'Primary plotted residential sectors arranged in radial and grid layouts.',
+    anchor: [-1.15, 1.05, -0.85],
+  },
+  {
+    id: 'community-centre',
+    label: 'COMMUNITY LIFE & LEISURE CENTRE',
+    color: '#34A853',
+    detail: 'Central landscaped park, water feature, and clubhouse hub.',
+    anchor: [-0.68, 1.15, 0.4],
+  },
+  {
+    id: 'commercial-01',
+    label: 'COMMERCIAL LAND-01',
+    color: '#C88D55',
+    detail: 'SCO (Shop-Cum-Office) commercial plots and retail frontage.',
+    anchor: [1.42, 1.05, 1.75],
+  },
+  {
+    id: 'commercial-02',
+    label: 'COMMERCIAL LAND-02',
+    color: '#A78BFA',
+    detail: 'Dedicated commercial & mixed-use block along the northern spine.',
+    anchor: [1.52, 1.05, -2.18],
+  },
+  {
+    id: 'road-9m',
+    label: '9.00 M WIDE ROAD',
+    color: '#6B7280',
+    detail: 'Internal neighborhood access streets serving plotted blocks.',
+    anchor: [2.45, 0.88, -0.32],
+  },
+  {
+    id: 'road-12m',
+    label: '12.00 M WIDE ROAD',
+    color: '#4B5563',
+    detail: 'Radial and grid collector roads connecting residential pockets.',
+    anchor: [-1.32, 0.88, -0.45],
+  },
+  {
+    id: 'road-18m',
+    label: '18.00 M WIDE ROAD',
+    color: '#374151',
+    detail: 'Main east–west boulevard bordering Phase 1 and Future Expansion.',
+    anchor: [-1.65, 0.92, 1.02],
+  },
+  {
+    id: 'road-60m',
+    label: '60.00 M WIDE MASTER PLAN ROAD',
+    color: '#1F2937',
+    detail: 'Wide master-plan spine road with central landscaped median.',
+    anchor: [2.45, 0.96, 1.48],
+  },
+  {
+    id: 'sh-40',
+    label: 'GUJARAT STATE HIGHWAY – SH-40',
+    color: '#111827',
+    detail: 'Primary regional highway corridor bordering the south-east edge.',
+    anchor: [3.15, 0.96, 2.38],
+  },
+]
+
+export const MAP_LABELS = [
+  { id: 'future-top', legendId: 'future-expansion', text: 'FUTURE EXPANSION', anchor: [-0.2, 0.92, -2.15] },
+  { id: 'future-left', legendId: 'future-expansion', text: 'FUTURE EXPANSION', anchor: [-3.1, 0.92, -0.05] },
+  { id: 'future-bottom', legendId: 'future-expansion', text: 'FUTURE EXPANSION', anchor: [-1.75, 0.92, 1.75] },
+  { id: 'phase-1-tag', legendId: 'phase-1', text: 'PHASE 1', anchor: [-1.75, 0.96, -0.75] },
+  { id: 'community-tag', legendId: 'community-centre', text: 'COMMUNITY LIFE & LEISURE CENTRE', anchor: [-0.68, 1.08, 0.4] },
+  { id: 'sco-tag', legendId: 'commercial-01', text: 'SCO PLOTS', anchor: [1.42, 1.02, 1.75] },
+  { id: 'sh40-tag', legendId: 'sh-40', text: 'GUJARAT STATE HIGHWAY – SH-40', anchor: [3.15, 0.94, 2.38] },
+]

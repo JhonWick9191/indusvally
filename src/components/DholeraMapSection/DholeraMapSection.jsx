@@ -126,9 +126,10 @@ export function DholeraMapSection() {
     shadowPlane.receiveShadow = true
     scene.add(shadowPlane)
 
-    // Root map group (slightly reduced scale so full model fits comfortably)
+    // Root map group (slightly reduced scale so full model fits comfortably, horizontal expressway orientation)
     const mapGroup = new THREE.Group()
     mapGroup.scale.setScalar(MODEL_SCALE)
+    mapGroup.rotation.y = -Math.PI / 2
     scene.add(mapGroup)
 
     // 1. Light Grey Surrounding Dholera SIR Base Plinth (clean, borderless)

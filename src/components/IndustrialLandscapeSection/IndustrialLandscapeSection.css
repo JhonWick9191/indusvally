@@ -2,27 +2,21 @@
   position: relative;
   width: 100%;
   background: #ffffff;
-  padding: clamp(72px, 8vw, 120px) clamp(20px, 4vw, 48px);
+  padding: clamp(56px, 7vw, 96px) 0 0;
   overflow: hidden;
 }
 
-.industrial-section__container {
+/* TOP CENTERED HEADER */
+.industrial-header {
   width: 100%;
-  max-width: 1280px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
-  align-items: center;
-  gap: clamp(28px, 4vw, 56px);
-}
-
-/* LEFT SIDE – Editorial Content */
-.industrial-content {
+  max-width: 860px;
+  margin: 0 auto clamp(28px, 3.6vw, 44px);
+  padding: 0 clamp(20px, 4vw, 48px);
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 18px;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
 }
 
 .industrial-content__eyebrow {
@@ -32,7 +26,7 @@
   font-size: clamp(0.8125rem, 0.95vw, 0.9375rem);
   font-weight: 600;
   line-height: 1.4;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -42,13 +36,13 @@
   font-family: "Google Sans", sans-serif;
   font-size: clamp(2rem, 3.4vw, 3.15rem);
   font-weight: 700;
-  line-height: 1.06;
+  line-height: 1.08;
   letter-spacing: -0.035em;
 }
 
 .industrial-content__description {
-  margin: 4px 0 0;
-  max-width: 38ch;
+  margin: 2px 0 0;
+  max-width: 58ch;
   color: #363636;
   font-family: "Google Sans", sans-serif;
   font-size: clamp(0.95rem, 1.1vw, 1.0625rem);
@@ -62,28 +56,93 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* RIGHT SIDE – Visual Frame + Orbiting Industries */
+/* WIDE PANORAMIC VISUAL (CONSISTENT HEIGHT + SOFT CROSS-FADE) */
 .industrial-stage {
   position: relative;
   width: 100%;
-  height: clamp(530px, 68vh, 660px);
-  border-radius: 16px;
+  height: clamp(460px, 60vh, 620px);
   overflow: hidden;
-  border: 1px solid rgba(198, 156, 77, 0.35);
-  box-shadow: 0 24px 60px -30px rgba(24, 24, 27, 0.18);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
 }
 
 .industrial-stage__bg {
   position: absolute;
   inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
-  z-index: 0;
+  opacity: 0;
+  transform: scale(1.015);
+  transition:
+    opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 850ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.industrial-stage__bg--base {
+  z-index: 1;
+}
+
+.industrial-stage__bg--overlay {
+  z-index: 2;
+}
+
+.industrial-stage__bg.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@keyframes industrial-fade-soft {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.industrial-fade-soft {
+  animation: industrial-fade-soft 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Left & Right Slide Navigation Buttons */
+.industrial-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(12, 2, 28, 0.34);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.industrial-nav-btn:hover,
+.industrial-nav-btn:focus-visible {
+  background: rgba(12, 2, 28, 0.62);
+  transform: translateY(-50%) scale(1.06);
+  outline: none;
+}
+
+.industrial-nav-btn--prev {
+  left: clamp(12px, 2vw, 28px);
+}
+
+.industrial-nav-btn--next {
+  right: clamp(12px, 2vw, 28px);
 }
 
 .industrial-stage__placeholder {
@@ -248,31 +307,225 @@
   line-height: 1.2;
 }
 
+/* BOTTOM MINIMAL FEATURE STRIP WITH HAIRLINE DIVIDERS */
+.industrial-strip {
+  width: 100%;
+  max-width: 1224px;
+  margin: 0 auto;
+  padding: clamp(22px, 3vw, 34px) clamp(20px, 4vw, 48px)
+    clamp(40px, 5vw, 64px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(20px, 3vw, 40px);
+}
+
+.industrial-strip__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  color: #18181b;
+}
+
+.industrial-strip__brand-icon {
+  color: #895f27;
+}
+
+.industrial-strip__brand-title {
+  font-family: "Google Sans", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #18181b;
+}
+
+.industrial-strip__items {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+}
+
+.industrial-strip__items--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  row-gap: 14px;
+}
+
+.industrial-strip__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-left: 1px solid rgba(24, 24, 27, 0.14);
+}
+
+.industrial-strip__item-icon {
+  color: #895f27;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.industrial-strip__item-label {
+  font-family: "Google Sans", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #52525b;
+  line-height: 1.3;
+}
+
+/* Slide 2: Renewable Energy Pillars + Investments Table */
+.industrial-energy-wrap {
+  width: 100%;
+  max-width: 1224px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 48px) clamp(48px, 6vw, 72px);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.industrial-strip--energy {
+  padding: 24px 0 8px;
+}
+
+.industrial-table-card {
+  width: 100%;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(198, 156, 77, 0.42);
+  box-shadow: 0 20px 50px -18px rgba(12, 2, 28, 0.28);
+  overflow-x: auto;
+}
+
+@keyframes industrial-fade-overlay {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.industrial-table-card--overlay {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(680px, 78vw);
+  max-height: calc(100% - 36px);
+  overflow-y: auto;
+  z-index: 4;
+  animation: industrial-fade-overlay 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.industrial-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-family: "Google Sans", sans-serif;
+}
+
+.industrial-table th {
+  padding: 13px 18px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #0c021c;
+  border-bottom: 1px solid rgba(198, 156, 77, 0.35);
+  background: rgba(253, 250, 245, 0.92);
+}
+
+.industrial-table td {
+  padding: 12px 18px;
+  font-size: 0.86rem;
+  border-bottom: 1px solid rgba(24, 24, 27, 0.08);
+  vertical-align: middle;
+}
+
+.industrial-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.industrial-table__company {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.industrial-table__amount {
+  font-weight: 700;
+  color: #0b3bf5;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.industrial-table__desc {
+  color: #363636;
+  font-weight: 500;
+}
+
+.industrial-table__desc-num {
+  font-weight: 700;
+  color: #0b3bf5;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Tablet */
 @media (max-width: 1023px) {
-  .industrial-section__container {
-    grid-template-columns: 1fr;
-    gap: 36px;
-  }
-
   .industrial-stage {
-    height: 480px;
+    height: 420px;
   }
 
-  .industrial-orbit-system {
-    --orbit-radius: 170px;
+  .industrial-table-card--overlay {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    width: calc(100% - 32px);
+    margin: 16px auto 0;
+  }
+
+  .industrial-strip {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .industrial-strip__items {
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 0;
+  }
+
+  .industrial-strip__item:nth-child(odd) {
+    border-left: none;
   }
 }
 
 /* Mobile */
 @media (max-width: 639px) {
   .industrial-section {
-    padding: 56px 14px;
+    padding: 44px 0 0;
   }
 
   .industrial-stage {
-    height: 380px;
-    border-radius: 12px;
+    height: 320px;
+  }
+
+  .industrial-strip__items {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .industrial-strip__item {
+    border-left: none;
+    justify-content: flex-start;
   }
 
   .industrial-orbit-system {

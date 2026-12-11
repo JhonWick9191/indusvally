@@ -138,6 +138,12 @@
   text-transform: uppercase;
 }
 
+.expanding-section__word {
+  opacity: 0.14;
+  transition: opacity 90ms linear;
+  will-change: opacity;
+}
+
 .expanding-section__cta {
   width: 100%;
   display: flex;
