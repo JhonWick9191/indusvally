@@ -1,9 +1,11 @@
+import { useEffect, useRef, useState } from 'react'
 import './IndustrialLandscapeSection.css'
 
 /**
  * Replace this with your industrial landscape background image URL or local import.
  */
-const INDUSTRIAL_BG_IMAGE_URL = ''
+const INDUSTRIAL_BG_IMAGE_URL =
+  'https://pub-b88455fc17c04e63a0f32324fc1620df.r2.dev/animations/Background%20image.png'
 
 const CORE_INDUSTRIES = [
   { id: 'high-tech', label: 'High-Tech Emerging Technologies', icon: 'tech' },
@@ -101,6 +103,9 @@ function IndustryIcon({ type }) {
   }
 }
 
+const TARGET_INVESTMENT = 91000
+const COUNT_DURATION_MS = 3400
+
 /**
  * The Industrial Landscape section positioned at the bottom of the homepage.
  * Features a continuous circular orbit of Core Industries around the central hub.
@@ -108,8 +113,61 @@ function IndustryIcon({ type }) {
 export function IndustrialLandscapeSection({
   backgroundImage = INDUSTRIAL_BG_IMAGE_URL,
 }) {
+  const sectionRef = useRef(null)
+  const [hasStarted, setHasStarted] = useState(false)
+  const [displayAmount, setDisplayAmount] = useState(() =>
+    window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
+      ? TARGET_INVESTMENT
+      : 0
+  )
+
+  useEffect(() => {
+    const section = sectionRef.current
+    if (!section) return undefined
+
+    const reducedMotion =
+      window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false
+    if (reducedMotion) return undefined
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setHasStarted(true)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.25 }
+    )
+
+    observer.observe(section)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (!hasStarted) return undefined
+
+    let rafId = null
+    const startTime = performance.now()
+
+    const tick = (now) => {
+      const progress = Math.min(1, (now - startTime) / COUNT_DURATION_MS)
+      const eased = 1 - Math.pow(1 - progress, 3)
+      setDisplayAmount(Math.round(TARGET_INVESTMENT * eased))
+
+      if (progress < 1) {
+        rafId = window.requestAnimationFrame(tick)
+      }
+    }
+
+    rafId = window.requestAnimationFrame(tick)
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId)
+    }
+  }, [hasStarted])
+
   return (
     <section
+      ref={sectionRef}
       id="industrial-landscape"
       className="industrial-section"
       aria-labelledby="industrial-heading"
@@ -128,8 +186,11 @@ export function IndustrialLandscapeSection({
             speaking.
           </h2>
           <p className="industrial-content__description">
-            Dholera&apos;s industrial ecosystem is taking shape, with ₹91,000
-            crore+ in reported investment activity across key sectors.
+            Dholera&apos;s industrial ecosystem is taking shape, with{' '}
+            <span className="industrial-content__counter">
+              ₹{displayAmount.toLocaleString('en-IN')} crore+
+            </span>{' '}
+            in reported investment activity across key sectors.
           </p>
         </div>
 

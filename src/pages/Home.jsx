@@ -5,6 +5,7 @@ import CounterSection from '../components/CounterSection/CounterSection'
 import AmenitiesSection from '../components/AmenitiesSection/AmenitiesSection'
 import ConnectivitySection from '../components/ConnectivitySection/ConnectivitySection'
 import DholeraMapSection from '../components/DholeraMapSection/DholeraMapSection'
+import IndustrialLandscapeSection from '../components/IndustrialLandscapeSection/IndustrialLandscapeSection'
 import './Home.css'
 
 /**
@@ -73,6 +74,7 @@ export function Home() {
       <AmenitiesSection />
       <ConnectivitySection />
       <DholeraMapSection />
+      <IndustrialLandscapeSection />
     </main>
   )
 }

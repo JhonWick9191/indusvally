@@ -1,0 +1,323 @@
+.industrial-section {
+  position: relative;
+  width: 100%;
+  background: #ffffff;
+  padding: clamp(72px, 8vw, 120px) clamp(20px, 4vw, 48px);
+  overflow: hidden;
+}
+
+.industrial-section__container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 56px);
+}
+
+/* LEFT SIDE – Editorial Content */
+.industrial-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 18px;
+}
+
+.industrial-content__eyebrow {
+  margin: 0;
+  color: #5318eb;
+  font-family: "Google Sans", sans-serif;
+  font-size: clamp(0.8125rem, 0.95vw, 0.9375rem);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.industrial-content__heading {
+  margin: 0;
+  color: #0c021c;
+  font-family: "Google Sans", sans-serif;
+  font-size: clamp(2rem, 3.4vw, 3.15rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+}
+
+.industrial-content__description {
+  margin: 4px 0 0;
+  max-width: 38ch;
+  color: #363636;
+  font-family: "Google Sans", sans-serif;
+  font-size: clamp(0.95rem, 1.1vw, 1.0625rem);
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.industrial-content__counter {
+  color: #0b3bf5;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* RIGHT SIDE – Visual Frame + Orbiting Industries */
+.industrial-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(530px, 68vh, 660px);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(198, 156, 77, 0.35);
+  box-shadow: 0 24px 60px -30px rgba(24, 24, 27, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.industrial-stage__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+
+.industrial-stage__placeholder {
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  z-index: 0;
+}
+
+/* Orbit System */
+.industrial-orbit-system {
+  --orbit-radius: clamp(178px, 17vw, 222px);
+
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.industrial-orbit-ring {
+  position: absolute;
+  width: calc(var(--orbit-radius) * 2);
+  height: calc(var(--orbit-radius) * 2);
+  border-radius: 50%;
+  border: 1.5px solid rgba(198, 156, 77, 0.72);
+  pointer-events: none;
+}
+
+/* Stationary Center Hub */
+.industrial-core-hub {
+  position: relative;
+  z-index: 4;
+  width: clamp(134px, 12vw, 168px);
+  height: clamp(134px, 12vw, 168px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #f3ece2 100%);
+  border: 4px solid #c69c4d;
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.85),
+    0 16px 36px rgba(24, 24, 27, 0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  padding: 12px;
+}
+
+.industrial-core-hub__icon {
+  color: #9b732e;
+  flex-shrink: 0;
+}
+
+.industrial-core-hub__title {
+  font-family: "Google Sans", sans-serif;
+  font-size: clamp(0.76rem, 0.92vw, 0.92rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  color: #2c241d;
+}
+
+/* Continuous Orbiting Track */
+@keyframes industrial-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes industrial-orbit-counter {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.industrial-orbit-track {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: industrial-orbit-spin 38s linear infinite;
+  will-change: transform;
+}
+
+.industrial-orbit-system:hover .industrial-orbit-track,
+.industrial-orbit-system:hover .industrial-orbit-upright {
+  animation-play-state: paused;
+}
+
+.industrial-orbit-slot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform: rotate(var(--slot-angle))
+    translate(var(--orbit-radius))
+    rotate(calc(-1 * var(--slot-angle)));
+}
+
+.industrial-orbit-upright {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+  animation: industrial-orbit-counter 38s linear infinite;
+  will-change: transform;
+}
+
+.industrial-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 13px 5px 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1.5px solid #c69c4d;
+  box-shadow: 0 8px 20px -6px rgba(24, 24, 27, 0.22);
+  white-space: nowrap;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.industrial-pill:hover {
+  transform: translate(-50%, -50%) scale(1.06);
+  box-shadow: 0 12px 26px -6px rgba(137, 95, 39, 0.35);
+}
+
+.industrial-pill__icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fdfaf5;
+  border: 1.5px solid #c69c4d;
+  color: #895f27;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.industrial-pill__label {
+  font-family: "Google Sans", sans-serif;
+  font-size: clamp(0.68rem, 0.78vw, 0.78rem);
+  font-weight: 600;
+  color: #1f2937;
+  line-height: 1.2;
+}
+
+/* Tablet */
+@media (max-width: 1023px) {
+  .industrial-section__container {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .industrial-stage {
+    height: 480px;
+  }
+
+  .industrial-orbit-system {
+    --orbit-radius: 170px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 639px) {
+  .industrial-section {
+    padding: 56px 14px;
+  }
+
+  .industrial-stage {
+    height: 380px;
+    border-radius: 12px;
+  }
+
+  .industrial-orbit-system {
+    --orbit-radius: 124px;
+  }
+
+  .industrial-core-hub {
+    width: 102px;
+    height: 102px;
+    border-width: 3px;
+    gap: 4px;
+  }
+
+  .industrial-core-hub__icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .industrial-core-hub__title {
+    font-size: 0.62rem;
+  }
+
+  .industrial-pill {
+    padding: 3px 8px 3px 3px;
+    gap: 5px;
+  }
+
+  .industrial-pill__icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .industrial-pill__icon svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .industrial-pill__label {
+    font-size: 0.58rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .industrial-orbit-track,
+  .industrial-orbit-upright {
+    animation: none;
+  }
+}
