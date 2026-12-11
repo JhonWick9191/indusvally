@@ -6,14 +6,20 @@
   align-items: center;
   justify-content: center;
   background-color: #ffffff;
-  background-image: linear-gradient(
-      rgba(255, 255, 255, 0.86),
-      rgba(255, 255, 255, 0.86)
+  background-image:
+    linear-gradient(
+      180deg,
+      #ffffff 0%,
+      rgba(255, 255, 255, 0) 26%,
+      rgba(255, 255, 255, 0) 62%,
+      #ffffff 100%
     ),
-    url('https://www.indusvalleytherise.com/images/watermark.jpg');
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
+    radial-gradient(
+      ellipse 72% 85% at 88% 54%,
+      #eed6c1 0%,
+      rgba(238, 214, 193, 0.52) 44%,
+      rgba(255, 255, 255, 0) 76%
+    );
   padding: clamp(96px, 11vw, 140px) clamp(20px, 4vw, 48px);
   overflow-x: clip;
 }
@@ -53,14 +59,14 @@
 
 .counter-section__heading {
   margin: 0;
-  color: #0c021c;
+  color: #000000;
   font-family: "Google Sans", sans-serif;
   font-optical-sizing: auto;
   font-style: normal;
   font-variation-settings: "GRAD" 0;
   font-size: clamp(2rem, 3.4vw, 3.15rem);
   font-weight: 700;
-  line-height: 1.06;
+  line-height: 1.08;
   letter-spacing: -0.035em;
 }
 
@@ -70,24 +76,23 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   justify-content: center;
   justify-items: center;
-  align-items: center;
-  gap: clamp(18px, 2.6vw, 34px);
+  align-items: start;
+  gap: clamp(24px, 3vw, 44px);
 }
 
 .counter-circle {
   position: relative;
-  width: clamp(176px, 16.5vw, 218px);
-  aspect-ratio: 1 / 1;
+  width: 100%;
+  max-width: 240px;
   margin: 0 auto;
   border: none;
   border-radius: 0;
   background-color: transparent;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  padding: clamp(16px, 1.8vw, 22px);
-  overflow: hidden;
-  isolation: isolate;
+  padding: 8px 4px;
+  overflow: visible;
   box-shadow: none;
   will-change: transform, opacity;
 }
@@ -97,30 +102,30 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   text-align: center;
-  gap: 8px;
+  gap: 10px;
 }
 
 .counter-circle__number {
-  color: #0c021c;
+  color: #280f62;
   font-family: "Google Sans", sans-serif;
-  font-size: clamp(1.75rem, 2.5vw, 2.35rem);
+  font-size: clamp(2.1rem, 3.2vw, 2.95rem);
   font-weight: 700;
   line-height: 1.05;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
   font-variant-numeric: tabular-nums;
 }
 
 .counter-circle__label {
   margin: 0;
-  color: #666666;
+  color: #363636;
   font-family: "Google Sans", sans-serif;
-  font-size: clamp(0.75rem, 0.85vw, 0.85rem);
-  font-weight: 500;
-  line-height: 1.45;
+  font-size: clamp(0.82rem, 0.92vw, 0.92rem);
+  font-weight: 400;
+  line-height: 1.5;
   letter-spacing: -0.005em;
-  max-width: 21ch;
+  max-width: 24ch;
 }
 
 /* Tablet */

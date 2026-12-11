@@ -1,42 +1,16 @@
 .connectivity-section {
   position: relative;
   width: 100%;
-  background-color: #280f62;
-  padding: clamp(140px, 18vh, 210px) clamp(20px, 4vw, 48px)
-    clamp(72px, 9vw, 120px);
-  overflow: hidden;
-}
-
-/* Pitch.com Solutions Top Oval Scroll-Reveal Arch (bridges #ffffff into #280f62 seamlessly) */
-.connectivity-arch-wrap {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: clamp(160px, 22vh, 250px);
-  background-color: #ffffff;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 0;
-}
-
-.connectivity-arch {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  bottom: 0;
-  background: radial-gradient(
-    ellipse 68% 100% at 50% 100%,
-    #280f62 0%,
-    #280f62 74%,
-    #45189e 82%,
-    #7e4ce3 89%,
-    #c7a6ff 95%,
-    rgba(255, 255, 255, 0) 100%
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #fbf2ea 22%,
+    #eed6c2 50%,
+    #fbf2ea 78%,
+    #ffffff 100%
   );
-  transform-origin: 50% 100%;
-  will-change: transform;
+  padding: clamp(72px, 9vw, 120px) clamp(20px, 4vw, 48px);
+  overflow: hidden;
 }
 
 .connectivity-section__container {
@@ -51,7 +25,7 @@
   gap: clamp(32px, 4.5vw, 64px);
 }
 
-/* LEFT SIDE – Content (Pitch Solutions colors) */
+/* LEFT SIDE – Content */
 .connectivity-content {
   display: flex;
   flex-direction: column;
@@ -62,7 +36,7 @@
 
 .connectivity-content__eyebrow {
   margin: 0;
-  color: #ffffff;
+  color: #7c6742;
   font-family: "Google Sans", sans-serif;
   font-size: clamp(0.8125rem, 0.95vw, 0.9375rem);
   font-weight: 600;
@@ -73,7 +47,7 @@
 
 .connectivity-content__heading {
   margin: 0;
-  color: #c6a5ff;
+  color: #0c021c;
   font-family: "Google Sans", sans-serif;
   font-size: clamp(1.95rem, 3.2vw, 2.95rem);
   font-weight: 700;
@@ -84,7 +58,7 @@
 .connectivity-content__description {
   margin: 4px 0 0;
   max-width: 44ch;
-  color: #ffffff;
+  color: #363636;
   font-family: "Google Sans", sans-serif;
   font-size: clamp(0.95rem, 1.1vw, 1.0625rem);
   font-weight: 400;
@@ -94,7 +68,7 @@
 .connectivity-content__subblock {
   margin-top: 12px;
   padding-top: 20px;
-  border-top: 1px solid rgba(198, 165, 255, 0.22);
+  border-top: 1px solid rgba(124, 103, 66, 0.22);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -103,7 +77,7 @@
 
 .connectivity-content__subheading {
   margin: 0;
-  color: #c6a5ff;
+  color: #0c021c;
   font-family: "Google Sans", sans-serif;
   font-size: clamp(1.1rem, 1.4vw, 1.3rem);
   font-weight: 700;
@@ -113,7 +87,7 @@
 
 .connectivity-content__subdescription {
   margin: 0;
-  color: rgba(255, 255, 255, 0.88);
+  color: #52525b;
   font-family: "Google Sans", sans-serif;
   font-size: clamp(0.9rem, 1vw, 0.98rem);
   font-weight: 400;

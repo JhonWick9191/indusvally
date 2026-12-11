@@ -62,6 +62,12 @@
   outline: none;
 }
 
+.amenities-carousel,
+.amenities-carousel:focus,
+.amenities-carousel:focus-visible {
+  outline: none;
+}
+
 .amenities-carousel.is-dragging {
   cursor: grabbing;
 }
@@ -96,13 +102,13 @@
 
 .amenities-slide--light {
   background-color: #ffffff;
-  border: 1px solid rgba(40, 15, 98, 0.12);
-  color: #280f62;
+  border: 1px solid rgba(238, 214, 194, 0.9);
+  color: #18181b;
 }
 
 .amenities-slide--dark {
-  background-color: #280f62;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background-color: #895f27;
+  border: 1px solid rgba(137, 95, 39, 0.25);
   color: #ffffff;
 }
 
@@ -131,7 +137,7 @@
 }
 
 .amenities-slide--light .amenities-slide__number {
-  color: #280f62;
+  color: #18181b;
 }
 
 .amenities-slide--dark .amenities-slide__number {
@@ -149,7 +155,7 @@
 
 .amenities-slide--light .amenities-slide__title,
 .amenities-slide--light .amenities-slide__caption-title {
-  color: #280f62;
+  color: #18181b;
 }
 
 .amenities-slide--dark .amenities-slide__title,
@@ -195,7 +201,7 @@
 }
 
 .amenities-slide--light .amenities-slide__arrow {
-  color: #280f62;
+  color: #18181b;
 }
 
 .amenities-slide--dark .amenities-slide__arrow {
@@ -228,13 +234,13 @@
 }
 
 .amenities-slide--light .amenities-slide__caption-desc {
-  color: #280f62;
-  opacity: 0.86;
+  color: #363636;
+  opacity: 0.9;
 }
 
 .amenities-slide--dark .amenities-slide__caption-desc {
   color: #ffffff;
-  opacity: 0.9;
+  opacity: 0.95;
 }
 
 /* Color-matched Inactive Card Overlay */
@@ -255,7 +261,7 @@
 }
 
 .amenities-slide__overlay--dark {
-  background-color: #280f62;
+  background-color: #895f27;
 }
 
 /* Pitch-style Floating Circular "Drag" Cursor */
@@ -267,7 +273,7 @@
   width: 96px;
   height: 96px;
   border-radius: 50%;
-  background-color: #280f62;
+  background-color: #895f27;
   color: #ffffff;
   display: flex;
   flex-direction: column;

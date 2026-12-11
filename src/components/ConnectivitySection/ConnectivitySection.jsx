@@ -107,8 +107,6 @@ function MovingVehicleIcon({ id }) {
  * Interactive 3D Gujarat Connectivity Section placed directly below AmenitiesSection.
  */
 export function ConnectivitySection() {
-  const sectionRef = useRef(null)
-  const archRef = useRef(null)
   const mountRef = useRef(null)
   const badgeRefs = useRef({})
   const vehicleRefs = useRef({})
@@ -125,51 +123,6 @@ export function ConnectivitySection() {
   const setRouteSelection = useCallback((id) => {
     activeRouteIdRef.current = id
     setActiveRouteId(id)
-  }, [])
-
-  // Pitch.com Solutions scroll-based oval arch reveal (rotateX 86deg -> 0deg)
-  useEffect(() => {
-    const section = sectionRef.current
-    const arch = archRef.current
-    if (!section || !arch) return undefined
-
-    const reducedMotion =
-      window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false
-    if (reducedMotion) {
-      arch.style.transform = 'perspective(1200px) rotateX(0deg) scaleX(1.06)'
-      return undefined
-    }
-
-    let rafId = null
-    const updateArch = () => {
-      rafId = null
-      const rect = section.getBoundingClientRect()
-      const vh = window.innerHeight || 900
-      // Starts unfolding as the section enters the bottom of the viewport
-      const raw = (vh - rect.top) / (vh * 0.72)
-      const progress = Math.min(1, Math.max(0, raw))
-      const eased = 1 - Math.pow(1 - progress, 3)
-      const deg = 82 * (1 - eased)
-      const scaleX = 0.86 + 0.2 * eased
-      arch.style.transform = `perspective(1200px) rotateX(${deg.toFixed(
-        2
-      )}deg) scaleX(${scaleX.toFixed(4)})`
-    }
-
-    const onScroll = () => {
-      if (rafId !== null) return
-      rafId = window.requestAnimationFrame(updateArch)
-    }
-
-    updateArch()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll, { passive: true })
-
-    return () => {
-      if (rafId !== null) window.cancelAnimationFrame(rafId)
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-    }
   }, [])
 
   useEffect(() => {
@@ -525,16 +478,10 @@ export function ConnectivitySection() {
 
   return (
     <section
-      ref={sectionRef}
       id="connectivity"
       className="connectivity-section"
       aria-labelledby="connectivity-heading"
     >
-      {/* Top Oval Scroll-Reveal Arch matching Pitch.com Solutions */}
-      <div className="connectivity-arch-wrap" aria-hidden="true">
-        <div ref={archRef} className="connectivity-arch" />
-      </div>
-
       <div className="connectivity-section__container">
         {/* LEFT SIDE – Content */}
         <div className="connectivity-content">

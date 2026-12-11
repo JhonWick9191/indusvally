@@ -5,7 +5,6 @@ import gsap from 'gsap'
 import {
   AIRPORT_TARGET_UV,
   AIRPORT_UV,
-  DEVELOPMENT_PHASES,
   EXPRESSWAY_END_UV,
   EXPRESSWAY_START_UV,
   SIR_BASE_UV,
@@ -54,28 +53,18 @@ export function DholeraMapSection() {
   const expresswayTopLabelRef = useRef(null)
   const expresswayBottomLabelRef = useRef(null)
   const tooltipRef = useRef(null)
-  const phaseCalloutRef = useRef(null)
 
   const activeZoneIdRef = useRef(null)
-  const hoveredPhaseIdRef = useRef(null)
   const hasAnimatedInRef = useRef(false)
 
   const [activeZoneId, setActiveZoneId] = useState(null)
-  const [hoveredPhaseId, setHoveredPhaseId] = useState(null)
   const [isDragging, setIsDragging] = useState(false)
 
   const activeZone = TP_ZONES.find((z) => z.id === activeZoneId) || null
-  const hoveredPhase =
-    DEVELOPMENT_PHASES.find((p) => p.id === hoveredPhaseId) || null
 
   const setZoneSelection = useCallback((id) => {
     activeZoneIdRef.current = id
     setActiveZoneId(id)
-  }, [])
-
-  const setPhaseHover = useCallback((id) => {
-    hoveredPhaseIdRef.current = id
-    setHoveredPhaseId(id)
   }, [])
 
   useEffect(() => {
@@ -446,12 +435,6 @@ export function DholeraMapSection() {
     const expresswayTopAnchor = new THREE.Vector3(wx1, 1.42, wz1)
     const expresswayBottomAnchor = new THREE.Vector3(wx2, 1.42, wz2)
 
-    const phaseAnchorMap = {}
-    DEVELOPMENT_PHASES.forEach((phase) => {
-      const [px, py] = uvToMapXY(phase.pinUV)
-      phaseAnchorMap[phase.id] = new THREE.Vector3(px, 1.2, -py)
-    })
-
     let rafId = null
     const animate = () => {
       rafId = window.requestAnimationFrame(animate)
@@ -500,22 +483,6 @@ export function DholeraMapSection() {
         const clampedX = Math.max(130, Math.min(w - 130, rawX))
         const clampedY = Math.max(90, Math.min(h - 90, rawY - 58))
         tooltipEl.style.transform = `translate3d(${clampedX.toFixed(1)}px, ${clampedY.toFixed(1)}px, 0) translate(-50%, -100%)`
-      }
-
-      // Position phase-box hover pin point & connecting line callout on the 3D map
-      const phaseCalloutEl = phaseCalloutRef.current
-      const currentPhaseId = hoveredPhaseIdRef.current
-      if (phaseCalloutEl && currentPhaseId && phaseAnchorMap[currentPhaseId]) {
-        const w = container.clientWidth
-        const h = container.clientHeight
-        projVec.copy(phaseAnchorMap[currentPhaseId])
-        mapGroup.localToWorld(projVec)
-        projVec.project(camera)
-        if (projVec.z <= 1) {
-          const sx = (projVec.x * 0.5 + 0.5) * w
-          const sy = (-projVec.y * 0.5 + 0.5) * h
-          phaseCalloutEl.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0)`
-        }
       }
 
       renderer.render(scene, camera)
@@ -666,34 +633,6 @@ export function DholeraMapSection() {
             </div>
           )}
 
-          {/* Phase Box Hover Pin Point, Connecting Line & Annotation */}
-          <div
-            ref={phaseCalloutRef}
-            className={`dholera-phase-callout ${hoveredPhase ? 'is-visible' : ''}`}
-            aria-hidden="true"
-          >
-            {hoveredPhase && (
-              <>
-                <span className="dholera-phase-callout__dot" />
-                <span className="dholera-phase-callout__line" />
-                <div className="dholera-phase-callout__text">
-                  {hoveredPhase.calloutLines.map((line, i) => (
-                    <span
-                      key={line}
-                      className={
-                        i === 0
-                          ? 'dholera-phase-callout__title'
-                          : 'dholera-phase-callout__sub'
-                      }
-                    >
-                      {line}
-                    </span>
-                  ))}
-                </div>
-              </>
-            )}
-          </div>
-
           {/* Subtle Interaction Hint */}
           <div className="dholera-map-hint" aria-hidden="true">
             <span className="dholera-map-hint__desktop">
@@ -703,37 +642,6 @@ export function DholeraMapSection() {
               Drag to rotate · Tap any TP zone
             </span>
           </div>
-        </div>
-
-        {/* Development Phases Reference Bar */}
-        <div className="dholera-phases-bar" aria-label="Development phases">
-          {DEVELOPMENT_PHASES.map((phase) => (
-            <div
-              key={phase.id}
-              className="dholera-phase-card"
-              onMouseEnter={() => setPhaseHover(phase.id)}
-              onMouseLeave={() => setPhaseHover(null)}
-              onFocus={() => setPhaseHover(phase.id)}
-              onBlur={() => setPhaseHover(null)}
-              tabIndex={0}
-            >
-              <div className="dholera-phase-card__dots">
-                {phase.colors.map((hex) => (
-                  <span
-                    key={hex}
-                    className="dholera-phase-card__dot"
-                    style={{ backgroundColor: hex }}
-                  />
-                ))}
-              </div>
-              <div className="dholera-phase-card__body">
-                <p className="dholera-phase-card__title">{phase.title}</p>
-                <p className="dholera-phase-card__sub">
-                  {phase.subtitle} · {phase.years}
-                </p>
-              </div>
-            </div>
-          ))}
         </div>
       </div>
     </section>

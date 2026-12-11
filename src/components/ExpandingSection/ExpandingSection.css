@@ -35,21 +35,15 @@
   );
   border-bottom-left-radius: 0;
   border-bottom-right-radius: 0;
-  background:
-    linear-gradient(
-      180deg,
-      rgba(110, 53, 232, 0) 48%,
-      rgba(207, 180, 252, 0.55) 70%,
-      #ffffff 94%,
-      #ffffff 100%
-    ),
-    linear-gradient(
-      90deg,
-      #6e35e8 0%,
-      #8b55f2 50%,
-      #7c44ec 100%
-    );
+  background: linear-gradient(
+    180deg,
+    #ecd2bc 0%,
+    #f5e5d7 38%,
+    #fbf3ec 72%,
+    #ffffff 100%
+  );
   border: none;
+  outline: none;
   box-shadow: none;
   overflow: hidden;
   pointer-events: auto;
@@ -105,7 +99,7 @@
 .expanding-section__heading {
   text-align: center;
   margin: 0;
-  color: #ffffff;
+  color: #0c021c;
   font-family: "Google Sans", sans-serif;
   font-optical-sizing: auto;
   font-style: normal;
@@ -120,7 +114,7 @@
   text-align: center;
   margin: 0;
   max-width: 56ch;
-  color: rgba(255, 255, 255, 0.92);
+  color: #363636;
   font-family: "Google Sans", sans-serif;
   font-optical-sizing: auto;
   font-style: normal;
@@ -133,7 +127,7 @@
 
 .expanding-section__supporting {
   margin: 4px 0 0;
-  color: #ffffff;
+  color: #7c6742;
   font-family: "Google Sans", sans-serif;
   font-optical-sizing: auto;
   font-style: normal;
