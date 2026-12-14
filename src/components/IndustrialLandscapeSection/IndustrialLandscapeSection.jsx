@@ -313,6 +313,50 @@ export function IndustrialLandscapeSection() {
       <header key={`header-${slideIndex}`} className="industrial-header industrial-fade-soft">
         {slideIndex === 0 && (
           <>
+            <p className="industrial-content__eyebrow">Powering the Future</p>
+            <h2 id="industrial-heading" className="industrial-content__heading">
+              Renewable Energy Investments.
+            </h2>
+            <p className="industrial-content__description">
+              Leading players driving the green revolution in Dholera.
+            </p>
+          </>
+        )}
+        {slideIndex === 1 && (
+          <>
+            <p className="industrial-content__eyebrow">Taking Off:</p>
+            <h2 id="industrial-heading" className="industrial-content__heading">
+              Aerospace &amp; Defence Investments.
+            </h2>
+            <p className="industrial-content__description">
+              Global aerospace giants choosing Dholera.
+            </p>
+          </>
+        )}
+        {slideIndex === 2 && (
+          <>
+            <p className="industrial-content__eyebrow">Transforming Landscapes</p>
+            <h2 id="industrial-heading" className="industrial-content__heading">
+              Real Estate &amp; Mega Investments.
+            </h2>
+            <p className="industrial-content__description">
+              Real estate pioneers and diversified giants shaping the future.
+            </p>
+          </>
+        )}
+        {slideIndex === 3 && (
+          <>
+            <p className="industrial-content__eyebrow">A Hotbed for</p>
+            <h2 id="industrial-heading" className="industrial-content__heading">
+              Electronic Manufacturing.
+            </h2>
+            <p className="industrial-content__description">
+              India&apos;s Semiconductor &amp; Electronics Hub Emerges.
+            </p>
+          </>
+        )}
+        {slideIndex === 4 && (
+          <>
             <p className="industrial-content__eyebrow">
               The Industrial Landscape
             </p>
@@ -328,68 +372,15 @@ export function IndustrialLandscapeSection() {
             </p>
           </>
         )}
-        {slideIndex === 1 && (
-          <>
-            <p className="industrial-content__eyebrow">Powering the Future</p>
-            <h2 id="industrial-heading" className="industrial-content__heading">
-              Renewable Energy Investments.
-            </h2>
-            <p className="industrial-content__description">
-              Leading players driving the green revolution in Dholera.
-            </p>
-          </>
-        )}
-        {slideIndex === 2 && (
-          <>
-            <p className="industrial-content__eyebrow">Taking Off:</p>
-            <h2 id="industrial-heading" className="industrial-content__heading">
-              Aerospace &amp; Defence Investments.
-            </h2>
-            <p className="industrial-content__description">
-              Global aerospace giants choosing Dholera.
-            </p>
-          </>
-        )}
-        {slideIndex === 3 && (
-          <>
-            <p className="industrial-content__eyebrow">Transforming Landscapes</p>
-            <h2 id="industrial-heading" className="industrial-content__heading">
-              Real Estate &amp; Mega Investments.
-            </h2>
-            <p className="industrial-content__description">
-              Real estate pioneers and diversified giants shaping the future.
-            </p>
-          </>
-        )}
-        {slideIndex === 4 && (
-          <>
-            <p className="industrial-content__eyebrow">A Hotbed for</p>
-            <h2 id="industrial-heading" className="industrial-content__heading">
-              Electronic Manufacturing.
-            </h2>
-            <p className="industrial-content__description">
-              India&apos;s Semiconductor &amp; Electronics Hub Emerges.
-            </p>
-          </>
-        )}
       </header>
 
       {/* WIDE PANORAMIC VISUAL WITH SOFT CROSS-FADE & LEFT / RIGHT BUTTONS */}
       <div className="industrial-stage">
         <img
-          src={SLIDE_1_IMAGE}
-          alt="Dholera Industrial Landscape"
-          className={`industrial-stage__bg industrial-stage__bg--base${
-            slideIndex === 0 ? ' is-active' : ''
-          }`}
-          loading="lazy"
-          decoding="async"
-        />
-        <img
           src={SLIDE_2_IMAGE}
           alt="Dholera Renewable Energy Tech Campus"
-          className={`industrial-stage__bg industrial-stage__bg--overlay${
-            slideIndex === 1 ? ' is-active' : ''
+          className={`industrial-stage__bg industrial-stage__bg--base${
+            slideIndex === 0 ? ' is-active' : ''
           }`}
           loading="lazy"
           decoding="async"
@@ -398,7 +389,7 @@ export function IndustrialLandscapeSection() {
           src={SLIDE_3_IMAGE}
           alt="Dholera Aerospace and Defence Hub"
           className={`industrial-stage__bg industrial-stage__bg--overlay${
-            slideIndex === 2 ? ' is-active' : ''
+            slideIndex === 1 ? ' is-active' : ''
           }`}
           loading="lazy"
           decoding="async"
@@ -407,7 +398,7 @@ export function IndustrialLandscapeSection() {
           src={SLIDE_4_IMAGE}
           alt="Dholera Real Estate and Mega Investments"
           className={`industrial-stage__bg industrial-stage__bg--overlay${
-            slideIndex === 3 ? ' is-active' : ''
+            slideIndex === 2 ? ' is-active' : ''
           }`}
           loading="lazy"
           decoding="async"
@@ -416,14 +407,23 @@ export function IndustrialLandscapeSection() {
           src={SLIDE_5_IMAGE}
           alt="Dholera Electronic Manufacturing Hub"
           className={`industrial-stage__bg industrial-stage__bg--overlay${
+            slideIndex === 3 ? ' is-active' : ''
+          }`}
+          loading="lazy"
+          decoding="async"
+        />
+        <img
+          src={SLIDE_1_IMAGE}
+          alt="Dholera Industrial Landscape"
+          className={`industrial-stage__bg industrial-stage__bg--overlay${
             slideIndex === 4 ? ' is-active' : ''
           }`}
           loading="lazy"
           decoding="async"
         />
 
-        {/* Slide 2 Overlay: Renewable Energy Investments Table on top of poster */}
-        {slideIndex === 1 && (
+        {/* Slide 1 Overlay: Renewable Energy Investments Table on top of poster */}
+        {slideIndex === 0 && (
           <div className="industrial-table-card industrial-table-card--overlay">
             <table className="industrial-table">
               <thead>
@@ -467,8 +467,8 @@ export function IndustrialLandscapeSection() {
           </div>
         )}
 
-        {/* Slide 3 Overlay: Aerospace & Defence Investments Table on top of poster */}
-        {slideIndex === 2 && (
+        {/* Slide 2 Overlay: Aerospace & Defence Investments Table on top of poster */}
+        {slideIndex === 1 && (
           <div className="industrial-table-card industrial-table-card--overlay">
             <table className="industrial-table">
               <thead>
@@ -494,8 +494,8 @@ export function IndustrialLandscapeSection() {
           </div>
         )}
 
-        {/* Slide 4 Overlay: Real Estate & Mega Investments Table on top of poster */}
-        {slideIndex === 3 && (
+        {/* Slide 3 Overlay: Real Estate & Mega Investments Table on top of poster */}
+        {slideIndex === 2 && (
           <div className="industrial-table-card industrial-table-card--overlay">
             <table className="industrial-table">
               <thead>
@@ -525,8 +525,8 @@ export function IndustrialLandscapeSection() {
           </div>
         )}
 
-        {/* Slide 5 Overlay: Electronic Manufacturing Table on top of poster */}
-        {slideIndex === 4 && (
+        {/* Slide 4 Overlay: Electronic Manufacturing Table on top of poster */}
+        {slideIndex === 3 && (
           <div className="industrial-table-card industrial-table-card--overlay">
             <table className="industrial-table">
               <thead>
@@ -581,8 +581,81 @@ export function IndustrialLandscapeSection() {
 
       {/* BOTTOM CONTENT (SWITCHES WITH SLIDE) */}
       {slideIndex === 0 && (
+        <div key="strip-0" className="industrial-energy-wrap industrial-fade-soft">
+          {/* 4 Clean Energy Pillars */}
+          <div className="industrial-strip industrial-strip--energy">
+            <div className="industrial-strip__items">
+              {RENEWABLE_PILLARS.map((pillar) => (
+                <div key={pillar.id} className="industrial-strip__item">
+                  <span className="industrial-strip__item-icon">
+                    <IndustryIcon type={pillar.icon} />
+                  </span>
+                  <span className="industrial-strip__item-label">
+                    {pillar.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+      {slideIndex === 1 && (
+        <div key="strip-1" className="industrial-energy-wrap industrial-fade-soft">
+          <div className="industrial-strip industrial-strip--energy">
+            <div className="industrial-strip__items industrial-strip__items--three">
+              {AEROSPACE_INVESTMENTS.map((company) => (
+                <div key={company.id} className="industrial-strip__item">
+                  <span className="industrial-strip__item-icon">
+                    <IndustryIcon type="aviation" />
+                  </span>
+                  <span className="industrial-strip__item-label">
+                    {company.company}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+      {slideIndex === 2 && (
+        <div key="strip-2" className="industrial-energy-wrap industrial-fade-soft">
+          <div className="industrial-strip industrial-strip--energy">
+            <div className="industrial-strip__items industrial-strip__items--three">
+              {REAL_ESTATE_INVESTMENTS.map((company) => (
+                <div key={company.id} className="industrial-strip__item">
+                  <span className="industrial-strip__item-icon">
+                    <IndustryIcon type="building" />
+                  </span>
+                  <span className="industrial-strip__item-label">
+                    {company.company}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+      {slideIndex === 3 && (
+        <div key="strip-3" className="industrial-energy-wrap industrial-fade-soft">
+          <div className="industrial-strip industrial-strip--energy">
+            <div className="industrial-strip__items industrial-strip__items--three">
+              {ELECTRONICS_INVESTMENTS.map((company) => (
+                <div key={company.id} className="industrial-strip__item">
+                  <span className="industrial-strip__item-icon">
+                    <IndustryIcon type="chip" />
+                  </span>
+                  <span className="industrial-strip__item-label">
+                    {company.company}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+      {slideIndex === 4 && (
         <div
-          key="strip-0"
+          key="strip-4"
           className="industrial-strip industrial-fade-soft"
           aria-label="Key industrial sectors"
         >
@@ -616,79 +689,6 @@ export function IndustrialLandscapeSection() {
                 </span>
               </div>
             ))}
-          </div>
-        </div>
-      )}
-      {slideIndex === 1 && (
-        <div key="strip-1" className="industrial-energy-wrap industrial-fade-soft">
-          {/* 4 Clean Energy Pillars */}
-          <div className="industrial-strip industrial-strip--energy">
-            <div className="industrial-strip__items">
-              {RENEWABLE_PILLARS.map((pillar) => (
-                <div key={pillar.id} className="industrial-strip__item">
-                  <span className="industrial-strip__item-icon">
-                    <IndustryIcon type={pillar.icon} />
-                  </span>
-                  <span className="industrial-strip__item-label">
-                    {pillar.label}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-      {slideIndex === 2 && (
-        <div key="strip-2" className="industrial-energy-wrap industrial-fade-soft">
-          <div className="industrial-strip industrial-strip--energy">
-            <div className="industrial-strip__items industrial-strip__items--three">
-              {AEROSPACE_INVESTMENTS.map((company) => (
-                <div key={company.id} className="industrial-strip__item">
-                  <span className="industrial-strip__item-icon">
-                    <IndustryIcon type="aviation" />
-                  </span>
-                  <span className="industrial-strip__item-label">
-                    {company.company}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-      {slideIndex === 3 && (
-        <div key="strip-3" className="industrial-energy-wrap industrial-fade-soft">
-          <div className="industrial-strip industrial-strip--energy">
-            <div className="industrial-strip__items industrial-strip__items--three">
-              {REAL_ESTATE_INVESTMENTS.map((company) => (
-                <div key={company.id} className="industrial-strip__item">
-                  <span className="industrial-strip__item-icon">
-                    <IndustryIcon type="building" />
-                  </span>
-                  <span className="industrial-strip__item-label">
-                    {company.company}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-      {slideIndex === 4 && (
-        <div key="strip-4" className="industrial-energy-wrap industrial-fade-soft">
-          <div className="industrial-strip industrial-strip--energy">
-            <div className="industrial-strip__items industrial-strip__items--three">
-              {ELECTRONICS_INVESTMENTS.map((company) => (
-                <div key={company.id} className="industrial-strip__item">
-                  <span className="industrial-strip__item-icon">
-                    <IndustryIcon type="chip" />
-                  </span>
-                  <span className="industrial-strip__item-label">
-                    {company.company}
-                  </span>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       )}
