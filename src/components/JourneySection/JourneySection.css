@@ -6,20 +6,8 @@
   justify-content: flex-start;
   align-items: center;
   gap: clamp(28px, 3vw, 44px);
-  padding: clamp(140px, 18vw, 250px) 0 clamp(72px, 8vw, 120px);
-  background-color: #0e2043;
-  background-image:
-    linear-gradient(
-      180deg,
-      #ffffff 0%,
-      rgba(255, 255, 255, 0.65) 6%,
-      rgba(14, 32, 67, 0.58) 15%,
-      #0e2043 24%
-    ),
-    var(--mandates-bg-url);
-  background-position: 0 0, top center;
-  background-repeat: no-repeat, no-repeat;
-  background-size: 100% 100%, 100% auto;
+  padding: clamp(64px, 7vw, 100px) 0 clamp(64px, 7vw, 100px);
+  background-color: #ffffff;
   overflow: hidden;
 }
 
@@ -36,7 +24,7 @@
 
 .mandates-title {
   margin: 0;
-  color: #ffffff;
+  color: #0c021c;
   font-family: "Google Sans", sans-serif;
   font-size: clamp(2.1rem, 3.8vw, 3.6rem);
   font-weight: 700;
@@ -47,7 +35,7 @@
 
 .mandates-desc {
   margin: 0;
-  color: rgba(255, 255, 255, 0.92);
+  color: #363636;
   font-family: "Google Sans", sans-serif;
   font-size: clamp(0.95rem, 1.05vw, 1.0625rem);
   font-weight: 400;
@@ -98,11 +86,10 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.36);
-  background: rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: #ffffff;
+  border: 1px solid rgba(12, 2, 28, 0.16);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 6px 18px rgba(12, 2, 28, 0.08);
+  color: #0c021c;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -115,9 +102,9 @@
 }
 
 .mandates-nav-btn:hover {
-  background: #ffffff;
-  color: #0e2043;
-  border-color: #ffffff;
+  background: #0c021c;
+  color: #ffffff;
+  border-color: #0c021c;
   transform: scale(1.06);
 }
 
@@ -213,10 +200,10 @@
   justify-content: flex-start;
   gap: 12px;
   padding: 12px 24px 11px;
-  border: 1px solid #ffffff;
+  border: 1px solid #0c021c;
   border-radius: 100vw;
   background: transparent;
-  color: #ffffff;
+  color: #0c021c;
   font-family: "Google Sans", sans-serif;
   font-size: 0.95rem;
   font-weight: 500;
@@ -229,8 +216,8 @@
 }
 
 .mandates-btn:hover {
-  background: #ffffff;
-  color: #0e2043;
+  background: #0c021c;
+  color: #ffffff;
 }
 
 .mandates-btn__icon-wrap {
@@ -299,16 +286,8 @@
 @media (max-width: 767px) {
   .mandates-section {
     gap: 32px;
-    padding: 96px 0 68px;
-    background-image:
-      linear-gradient(
-        180deg,
-        #ffffff 0%,
-        rgba(255, 255, 255, 0.65) 4%,
-        rgba(14, 32, 67, 0.6) 10%,
-        #0e2043 16%
-      ),
-      var(--mandates-bg-url);
+    padding: 56px 0;
+    background-color: #ffffff;
   }
 
   .mandates-header {
@@ -338,7 +317,8 @@
     z-index: 5;
     width: 38px;
     height: 38px;
-    background: rgba(14, 32, 67, 0.72);
+    background: rgba(255, 255, 255, 0.92);
+    color: #0c021c;
   }
 
   .mandates-nav-btn:hover {

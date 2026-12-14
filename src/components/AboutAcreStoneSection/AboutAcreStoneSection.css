@@ -1,0 +1,231 @@
+.acrestone-section {
+  position: relative;
+  width: 100%;
+  background: #ffffff;
+  color: #0c021c;
+  overflow: hidden;
+}
+
+/* UPPER SHOWCASE (LEFT SKY.JPG POSTER + LOGO, RIGHT CONTENT) */
+.acrestone-hero {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(56px, 7vw, 96px) clamp(20px, 4vw, 48px)
+    clamp(28px, 3.5vw, 44px);
+  background: #ffffff;
+}
+
+.acrestone-hero__grid {
+  width: 100%;
+  max-width: 1224px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(28px, 4.5vw, 64px);
+}
+
+.acrestone-logo-wrap {
+  width: 100%;
+  min-height: clamp(380px, 44vw, 540px);
+  border-radius: 20px;
+  padding: clamp(28px, 4vw, 48px);
+  background-image: var(--acrestone-bg-url);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.acrestone-top-logo {
+  display: block;
+  width: 100%;
+  max-width: clamp(210px, 22vw, 310px);
+  height: auto;
+  object-fit: contain;
+}
+
+.acrestone-hero__inner {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(14px, 1.6vw, 22px);
+}
+
+.acrestone-eyebrow {
+  margin: 0;
+  color: #895f27;
+  font-family: "Google Sans", sans-serif;
+  font-size: clamp(0.82rem, 0.95vw, 0.95rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.acrestone-heading {
+  margin: 0;
+  color: #0c021c;
+  font-family: "Google Sans", sans-serif;
+  font-size: clamp(2.15rem, 3.8vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.acrestone-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 68ch;
+  margin-top: 4px;
+}
+
+.acrestone-copy p {
+  margin: 0;
+  color: #1f2937;
+  font-family: "Google Sans", sans-serif;
+  font-size: clamp(0.95rem, 1.05vw, 1.0625rem);
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+/* BOTTOM WHITE STRIP WITH HAIRLINE DIVIDERS (MATCHES POSTER BOTTOM STRIP) */
+.acrestone-strip-wrap {
+  width: 100%;
+  background: #ffffff;
+  padding: clamp(24px, 3.2vw, 38px) clamp(20px, 4vw, 48px)
+    clamp(36px, 4.5vw, 56px);
+}
+
+.acrestone-strip {
+  width: 100%;
+  max-width: 1224px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+.acrestone-strip__item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 10px 18px;
+  border-left: 1px solid rgba(24, 24, 27, 0.14);
+}
+
+.acrestone-strip__item:first-child {
+  border-left: none;
+  padding-left: 0;
+}
+
+.acrestone-strip__icon {
+  display: block;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.acrestone-strip__text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.acrestone-strip__title {
+  margin: 0;
+  color: #18181b;
+  font-family: "Google Sans", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+.acrestone-strip__desc {
+  margin: 0;
+  color: #52525b;
+  font-family: "Google Sans", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+/* SCROLL-INTO-VIEW FADE */
+.acrestone-fade {
+  opacity: 0;
+  transition: opacity 900ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity;
+}
+
+.acrestone-fade--delay {
+  transition-delay: 180ms;
+}
+
+.acrestone-section.is-in-view .acrestone-fade {
+  opacity: 1;
+}
+
+/* TABLET */
+@media (max-width: 991px) {
+  .acrestone-hero__grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .acrestone-logo-wrap {
+    min-height: 360px;
+  }
+
+  .acrestone-top-logo {
+    max-width: 240px;
+  }
+
+  .acrestone-copy {
+    gap: 16px;
+  }
+
+  .acrestone-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 0;
+  }
+
+  .acrestone-strip__item:nth-child(odd) {
+    border-left: none;
+    padding-left: 0;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 639px) {
+  .acrestone-hero {
+    padding: 48px 0;
+  }
+
+  .acrestone-strip {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .acrestone-strip__item {
+    border-left: none;
+    padding: 8px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acrestone-fade {
+    opacity: 1;
+    transition: none;
+  }
+}

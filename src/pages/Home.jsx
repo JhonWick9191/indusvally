@@ -7,6 +7,8 @@ import ConnectivitySection from '../components/ConnectivitySection/ConnectivityS
 import DholeraMapSection from '../components/DholeraMapSection/DholeraMapSection'
 import IndustrialLandscapeSection from '../components/IndustrialLandscapeSection/IndustrialLandscapeSection'
 import JourneySection from '../components/JourneySection/JourneySection'
+import AboutAcreStoneSection from '../components/AboutAcreStoneSection/AboutAcreStoneSection'
+import GetMoreInfoSection from '../components/GetMoreInfoSection/GetMoreInfoSection'
 import Footer from '../components/Footer/Footer'
 import './Home.css'
 
@@ -78,6 +80,8 @@ export function Home() {
       <DholeraMapSection />
       <IndustrialLandscapeSection />
       <JourneySection />
+      <AboutAcreStoneSection />
+      <GetMoreInfoSection />
       <Footer />
     </main>
   )
