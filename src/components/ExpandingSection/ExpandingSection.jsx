@@ -103,7 +103,7 @@ export function ExpandingSection() {
     >
       <div className="expanding-section__panel">
         <div className="expanding-section__inner">
-          <div className="expanding-section__media">
+          <div className="expanding-section__media" data-reveal="left">
             <img
               src={ABOUT_IMAGE_URL}
               alt="Indus Valley heritage interior"
@@ -113,7 +113,7 @@ export function ExpandingSection() {
             />
           </div>
 
-          <div className="expanding-section__content">
+          <div className="expanding-section__content" data-reveal="right">
             <h2 id="vision-heading" className="expanding-section__heading">
               {HEADING_WORDS.map((word, idx) => (
                 <span key={idx}>

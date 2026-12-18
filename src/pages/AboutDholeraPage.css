@@ -1,0 +1,488 @@
+.dholera-page {
+  width: 100%;
+  background: #ffffff;
+  color: #0c021c;
+  overflow-x: clip;
+}
+
+.dholera-container {
+  width: 100%;
+  max-width: 1224px;
+  margin: 0 auto;
+}
+
+/* 1. HERO */
+.dholera-hero {
+  position: relative;
+  width: 100%;
+  padding: 0 24px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.dholera-hero__glow-bg {
+  position: absolute;
+  inset: 0;
+  background: #270e62;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.dholera-hero__glow-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0) 36%,
+    rgba(255, 255, 255, 0.06) 50%,
+    rgba(255, 255, 255, 0.22) 66%,
+    rgba(255, 255, 255, 0.56) 82%,
+    rgba(255, 255, 255, 0.88) 93%,
+    #ffffff 100%
+  );
+  pointer-events: none;
+}
+
+.dholera-hero__blob {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.dholera-hero__blob--purple {
+  width: 380px;
+  height: 540px;
+  left: -40px;
+  top: -40px;
+  background: #6c3ef0;
+  filter: blur(65px);
+  opacity: 0.95;
+}
+
+.dholera-hero__blob--white {
+  width: 420px;
+  height: 520px;
+  right: -60px;
+  bottom: -120px;
+  background: rgba(255, 255, 255, 0.78);
+  transform: rotate(13deg);
+  filter: blur(75px);
+}
+
+.dholera-hero__inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: clamp(118px, 12vw, 152px) 0 clamp(48px, 6vw, 72px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.dholera-hero__eyebrow {
+  margin: 0;
+  color: #ffffff;
+  font-family: "Google Sans", sans-serif;
+  font-size: clamp(0.85rem, 1vw, 0.95rem);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.dholera-hero__title {
+  margin: 0;
+  color: #ebe3fe;
+  font-family: "Google Sans", sans-serif;
+  font-size: clamp(2rem, 4vw, 3.35rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.dholera-hero__subtitle {
+  margin: 4px 0 0;
+  max-width: 66ch;
+  color: rgba(235, 227, 254, 0.9);
+  font-family: "Google Sans", sans-serif;
+  font-size: clamp(0.95rem, 1.1vw, 1.0625rem);
+  line-height: 1.65;
+}
+
+/* 2. KEY FIGURES STRIP */
+.dholera-metrics {
+  padding: clamp(20px, 3vw, 36px) 24px;
+  background: #ffffff;
+}
+
+.dholera-metrics__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.dholera-metric {
+  padding: 20px 16px;
+  border-radius: 12px;
+  background: #f9f7ff;
+  border: 1px solid rgba(83, 24, 235, 0.12);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dholera-metric__value {
+  color: #5318eb;
+  font-family: "Google Sans", sans-serif;
+  font-size: clamp(1.5rem, 2.3vw, 2.05rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.dholera-metric__label {
+  color: #52525b;
+  font-family: "Google Sans", sans-serif;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+/* 3. WHY DHOLERA */
+.dholera-why {
+  padding: clamp(28px, 4vw, 48px) 24px;
+  background: #ffffff;
+}
+
+.dholera-section-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  margin-bottom: clamp(22px, 3vw, 34px);
+}
+
+.dholera-eyebrow {
+  margin: 0;
+  color: #5318eb;
+  font-family: "Google Sans", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.dholera-heading {
+  margin: 0;
+  color: #0c021c;
+  font-family: "Google Sans", sans-serif;
+  font-size: clamp(1.65rem, 2.4vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+}
+
+.dholera-why__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.dholera-why-card {
+  padding: 24px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(12, 2, 28, 0.09);
+  box-shadow: 0 12px 30px -18px rgba(40, 15, 98, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dholera-why-card__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #ebe3fe;
+  color: #280f62;
+  font-family: "Google Sans", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.dholera-why-card__title {
+  margin: 0;
+  color: #280f62;
+  font-family: "Google Sans", sans-serif;
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
+.dholera-why-card__text {
+  margin: 0;
+  color: #363636;
+  font-family: "Google Sans", sans-serif;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  text-transform: capitalize;
+}
+
+/* 4. CONNECTIVITY & DEVELOPMENT STATUS */
+.dholera-bento {
+  padding: clamp(24px, 3.5vw, 44px) 24px;
+  background: #ffffff;
+}
+
+.dholera-bento__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.dholera-bento-card {
+  padding: clamp(24px, 3vw, 34px);
+  border-radius: 14px;
+  border: 1px solid rgba(12, 2, 28, 0.09);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dholera-bento-card--white {
+  background: #ffffff;
+  box-shadow: 0 16px 38px -20px rgba(40, 15, 98, 0.16);
+}
+
+.dholera-bento-card--lavender {
+  background: #ebe3fe;
+  border-color: rgba(83, 24, 235, 0.14);
+}
+
+.dholera-bento-card__title {
+  margin: 0;
+  color: #280f62;
+  font-family: "Google Sans", sans-serif;
+  font-size: clamp(1.35rem, 1.9vw, 1.65rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.dholera-bento-card__list {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: #363636;
+  font-family: "Google Sans", sans-serif;
+  font-size: 0.96rem;
+  line-height: 1.6;
+}
+
+.dholera-bento-card__list strong {
+  color: #0c021c;
+  font-weight: 700;
+}
+
+/* 5. PROJECT HIGHLIGHTS (MATCHED TO ABOUT DHOLERA DESIGN) */
+.dholera-highlights {
+  padding: clamp(24px, 3.5vw, 44px) 24px;
+  background: #ffffff;
+}
+
+.dholera-highlights__sub {
+  margin: 4px 0 0;
+  max-width: 56ch;
+  color: #52525b;
+  font-family: "Google Sans", sans-serif;
+  font-size: 0.96rem;
+  line-height: 1.55;
+}
+
+.dholera-highlights__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.dholera-highlight-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(12, 2, 28, 0.09);
+  box-shadow: 0 12px 30px -18px rgba(40, 15, 98, 0.16);
+  overflow: hidden;
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.dholera-highlight-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 36px -18px rgba(40, 15, 98, 0.22);
+}
+
+.dholera-highlight-card__media {
+  position: relative;
+  width: 100%;
+  height: 184px;
+  background: #ebe3fe;
+  overflow: hidden;
+}
+
+.dholera-highlight-card__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 320ms ease;
+}
+
+.dholera-highlight-card:hover .dholera-highlight-card__img {
+  transform: scale(1.04);
+}
+
+.dholera-highlight-card__badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #ebe3fe;
+  color: #280f62;
+  font-family: "Google Sans", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.dholera-highlight-card__body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dholera-highlight-card__title {
+  margin: 0;
+  color: #280f62;
+  font-family: "Google Sans", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.dholera-highlight-card__desc {
+  margin: 0;
+  color: #363636;
+  font-family: "Google Sans", sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+/* 6. HEADLINE BANNER */
+.dholera-banner-sec {
+  padding: clamp(20px, 3vw, 36px) 24px clamp(40px, 5vw, 60px);
+  background: #ffffff;
+}
+
+.dholera-banner-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: clamp(24px, 3.2vw, 38px);
+  border-radius: 16px;
+  background: #ebe3fe;
+}
+
+.dholera-banner-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 680px;
+}
+
+.dholera-banner-card__heading {
+  margin: 0;
+  color: #280f62;
+  font-family: "Google Sans", sans-serif;
+  font-size: clamp(1.4rem, 2.2vw, 1.95rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.dholera-banner-card__sub {
+  margin: 0;
+  color: #363636;
+  font-family: "Google Sans", sans-serif;
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.dholera-banner-card__btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 30px;
+  background: #280f62;
+  color: #ffffff;
+  font-family: "Google Sans", sans-serif;
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 200ms ease,
+    transform 180ms ease;
+}
+
+.dholera-banner-card__btn:hover {
+  background: #5318eb;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 1023px) {
+  .dholera-metrics__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dholera-why__grid,
+  .dholera-highlights__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .dholera-hero,
+  .dholera-metrics,
+  .dholera-why,
+  .dholera-bento,
+  .dholera-highlights,
+  .dholera-banner-sec {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .dholera-why__grid,
+  .dholera-bento__grid,
+  .dholera-highlights__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dholera-banner-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

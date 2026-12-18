@@ -2,7 +2,7 @@
   position: relative;
   width: 100%;
   background-color: transparent;
-  padding: clamp(72px, 9vw, 120px) 24px;
+  padding: clamp(36px, 4.5vw, 56px) 24px;
   overflow: hidden;
 }
 

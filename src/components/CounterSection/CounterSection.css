@@ -20,7 +20,7 @@
       rgba(238, 214, 193, 0.52) 44%,
       rgba(255, 255, 255, 0) 76%
     );
-  padding: clamp(96px, 11vw, 140px) clamp(20px, 4vw, 48px);
+  padding: clamp(40px, 5vw, 64px) clamp(20px, 4vw, 48px);
   overflow-x: clip;
 }
 

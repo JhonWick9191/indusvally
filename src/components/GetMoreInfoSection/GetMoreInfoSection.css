@@ -3,7 +3,7 @@
   width: 100%;
   background-color: #280f62;
   color: #ffffff;
-  padding: clamp(44px, 5.5vw, 72px) clamp(16px, 3vw, 24px);
+  padding: clamp(36px, 4vw, 54px) clamp(16px, 3vw, 24px);
 }
 
 .get-more-info__inner {

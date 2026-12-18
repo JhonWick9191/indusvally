@@ -22,7 +22,7 @@ export function GetMoreInfoSection() {
       aria-labelledby="get-more-info-heading"
     >
       <div className="get-more-info__inner">
-        <div className="get-more-info__text">
+        <div className="get-more-info__text" data-reveal="left">
           <h2 id="get-more-info-heading" className="get-more-info__heading">
             Get More Info
           </h2>
@@ -32,7 +32,11 @@ export function GetMoreInfoSection() {
           </p>
         </div>
 
-        <form className="get-more-info__form" onSubmit={handleSubmit}>
+        <form
+          className="get-more-info__form"
+          data-reveal="right"
+          onSubmit={handleSubmit}
+        >
           <div className="get-more-info__input-group">
             <label htmlFor="get-more-info-email" className="sr-only">
               Email address

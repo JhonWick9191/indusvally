@@ -7,7 +7,9 @@ import ConnectivitySection from '../components/ConnectivitySection/ConnectivityS
 import DholeraMapSection from '../components/DholeraMapSection/DholeraMapSection'
 import IndustrialLandscapeSection from '../components/IndustrialLandscapeSection/IndustrialLandscapeSection'
 import JourneySection from '../components/JourneySection/JourneySection'
+import JewerToDholeraSection from '../components/JewerToDholeraSection/JewerToDholeraSection'
 import AboutAcreStoneSection from '../components/AboutAcreStoneSection/AboutAcreStoneSection'
+import LiveUpdatesSection from '../components/LiveUpdatesSection/LiveUpdatesSection'
 import GetMoreInfoSection from '../components/GetMoreInfoSection/GetMoreInfoSection'
 import Footer from '../components/Footer/Footer'
 import './Home.css'
@@ -18,7 +20,7 @@ import './Home.css'
  * the Hero video stays stationary while the expanding section rises over it,
  * then hands control back to normal scrolling once fully expanded.
  */
-export function Home() {
+export function Home({ onNavigate }) {
   const stageRef = useRef(null)
 
   useEffect(() => {
@@ -80,9 +82,11 @@ export function Home() {
       <DholeraMapSection />
       <IndustrialLandscapeSection />
       <JourneySection />
+      <JewerToDholeraSection />
       <AboutAcreStoneSection />
+      <LiveUpdatesSection onNavigate={onNavigate} />
       <GetMoreInfoSection />
-      <Footer />
+      <Footer onNavigate={onNavigate} />
     </main>
   )
 }

@@ -49,13 +49,26 @@ const SOCIAL_LINKS = [
 ]
 
 const PAGE_LINKS = [
-  { id: 'home', label: 'Home', href: '#top' },
-  { id: 'about-dholera', label: 'About Dholera', href: '#dholera-map' },
-  { id: 'about-us', label: 'About Us', href: '#vision-heading' },
+  { id: 'home', label: 'Home', href: '/', route: '/' },
+  {
+    id: 'about-dholera',
+    label: 'About Dholera',
+    href: '/about-dholera',
+    route: '/about-dholera',
+  },
+  { id: 'about-us', label: 'About Us', href: '/about', route: '/about' },
+  {
+    id: 'schedule-meeting',
+    label: 'Schedule Meeting',
+    href: '/schedule-meeting',
+    route: '/schedule-meeting',
+  },
+  { id: 'contact', label: 'Contact Us', href: '/contact', route: '/contact' },
   {
     id: 'channel-partner',
     label: 'Become A Channel Partner',
-    href: '#for-any-queries',
+    href: '/channel-partner',
+    route: '/channel-partner',
   },
 ]
 
@@ -63,7 +76,7 @@ const PAGE_LINKS = [
  * Website Footer section with watermark background image, brand identity,
  * social media links, quick page links, and contact details.
  */
-export function Footer() {
+export function Footer({ onNavigate }) {
   return (
     <footer className="site-footer">
       <div className="site-footer__inner">
@@ -100,7 +113,16 @@ export function Footer() {
           <ul className="site-footer__list">
             {PAGE_LINKS.map((link) => (
               <li key={link.id}>
-                <a href={link.href} className="site-footer__link">
+                <a
+                  href={link.href}
+                  className="site-footer__link"
+                  onClick={(e) => {
+                    if (link.route && onNavigate) {
+                      e.preventDefault()
+                      onNavigate(link.route)
+                    }
+                  }}
+                >
                   {link.label}
                 </a>
               </li>

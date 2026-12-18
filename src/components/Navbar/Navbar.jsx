@@ -5,6 +5,8 @@ const INITIAL_LOGO_URL =
   'https://pub-b88455fc17c04e63a0f32324fc1620df.r2.dev/animations/image.png'
 const SCROLLED_LOGO_URL =
   'https://pub-b88455fc17c04e63a0f32324fc1620df.r2.dev/animations/logo.png'
+const DHOLERA_PREVIEW_IMAGE =
+  'https://pub-b88455fc17c04e63a0f32324fc1620df.r2.dev/animations/Futuristic%20Clean%20Energy%20Tech%20Campus.png'
 const SCROLL_THRESHOLD = 24
 
 function ChevronDownIcon({ isOpen }) {
@@ -61,10 +63,25 @@ function MenuIcon({ isOpen }) {
 function NavbarContent({
   logoSrc,
   isDholeraOpen,
+  onOpenDholera,
+  onCloseDholera,
   onToggleDholera,
   isMobileMenuOpen,
   onToggleMobileMenu,
+  onNavigate,
 }) {
+  const handleNavClick = (e, path, sectionId) => {
+    if (!onNavigate) return
+    e.preventDefault()
+    onCloseDholera()
+    onNavigate(path)
+    if (sectionId) {
+      window.setTimeout(() => {
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' })
+      }, 60)
+    }
+  }
+
   return (
     <div className="navbar__inner">
       <div className="navbar__left">
@@ -80,12 +97,20 @@ function NavbarContent({
 
         <ul className="navbar__list navbar__list--desktop">
           <li>
-            <a href="#home" className="navbar__link">
+            <a
+              href="/"
+              className="navbar__link"
+              onClick={(e) => handleNavClick(e, '/')}
+            >
               Home
             </a>
           </li>
           
-          <li>
+          <li
+            className="navbar__dropdown-wrap"
+            onMouseEnter={onOpenDholera}
+            onMouseLeave={onCloseDholera}
+          >
             <button
               type="button"
               className="navbar__link navbar__dropdown-trigger"
@@ -93,19 +118,92 @@ function NavbarContent({
               aria-haspopup="true"
               aria-expanded={isDholeraOpen}
             >
-              <span> About Dholera</span>
+              <span>Explore Dholera</span>
               <ChevronDownIcon isOpen={isDholeraOpen} />
             </button>
+
+            <div
+              className={`navbar__dropdown-menu${
+                isDholeraOpen ? ' is-open' : ''
+              }`}
+              role="menu"
+            >
+              <span className="navbar__dropdown-caret" aria-hidden="true" />
+              <div className="navbar__dropdown-popover">
+                <a
+                  href="/about-dholera"
+                  className="navbar__dropdown-feature"
+                  onClick={(e) => handleNavClick(e, '/about-dholera')}
+                >
+                  <div className="navbar__dropdown-feature-head">
+                    <span className="navbar__dropdown-feature-title">
+                      Dholera SIR Overview
+                    </span>
+                    <span className="navbar__dropdown-feature-sub">
+                      Explore India&apos;s smart city vision
+                    </span>
+                  </div>
+                  <div className="navbar__dropdown-feature-media">
+                    <img
+                      src={DHOLERA_PREVIEW_IMAGE}
+                      alt="Dholera Smart City"
+                      className="navbar__dropdown-feature-img"
+                    />
+                  </div>
+                </a>
+
+                <div className="navbar__dropdown-divider" aria-hidden="true" />
+
+                <div className="navbar__dropdown-links">
+                  <span className="navbar__dropdown-eyebrow">
+                    EXPLORE DHOLERA
+                  </span>
+                  <a
+                    href="/about-dholera"
+                    role="menuitem"
+                    className="navbar__dropdown-item"
+                    onClick={(e) => handleNavClick(e, '/about-dholera')}
+                  >
+                    About Dholera
+                  </a>
+                  <a
+                    href="/news"
+                    role="menuitem"
+                    className="navbar__dropdown-item"
+                    onClick={(e) => handleNavClick(e, '/news')}
+                  >
+                    Live News
+                  </a>
+                  <a
+                    href="/blog"
+                    role="menuitem"
+                    className="navbar__dropdown-item"
+                    onClick={(e) => handleNavClick(e, '/blog')}
+                  >
+                    Blogs
+                  </a>
+                </div>
+              </div>
+            </div>
           </li>
           <li>
-            <button type="button" className="navbar__button">
+            <button
+              type="button"
+              className="navbar__button"
+              onClick={(e) => handleNavClick(e, '/about')}
+            >
               About Us
             </button>
           </li>
         </ul>
       </div>
 
-      <a href="#home" className="navbar__logo-link" aria-label="Indus Valley Home">
+      <a
+        href="/"
+        className="navbar__logo-link"
+        aria-label="Indus Valley Home"
+        onClick={(e) => handleNavClick(e, '/')}
+      >
         <img
           src={logoSrc}
           alt="Indus Valley"
@@ -116,12 +214,29 @@ function NavbarContent({
       <div className="navbar__right">
         <ul className="navbar__list navbar__list--desktop">
           <li>
-            <a href="#channel-partner" className="navbar__link">
+            <a
+              href="/channel-partner"
+              className="navbar__link"
+              onClick={(e) => handleNavClick(e, '/channel-partner')}
+            >
               Become Our Channel Partner
             </a>
           </li>
           <li>
-            <a href="#contact" className="navbar__link">
+            <a
+              href="/schedule-meeting"
+              className="navbar__link"
+              onClick={(e) => handleNavClick(e, '/schedule-meeting')}
+            >
+              Schedule Meeting
+            </a>
+          </li>
+          <li>
+            <a
+              href="/contact"
+              className="navbar__link"
+              onClick={(e) => handleNavClick(e, '/contact')}
+            >
               Contact Us
             </a>
           </li>
@@ -136,7 +251,7 @@ function NavbarContent({
  * - Initial: completely transparent over the hero video.
  * - Scrolled: sticky dark blurred bar that slides smoothly down from top.
  */
-export function Navbar() {
+export function Navbar({ onNavigate }) {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isDholeraOpen, setIsDholeraOpen] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
@@ -154,6 +269,8 @@ export function Navbar() {
     }
   }, [])
 
+  const openDholera = () => setIsDholeraOpen(true)
+  const closeDholera = () => setIsDholeraOpen(false)
   const toggleDholera = () => setIsDholeraOpen((prev) => !prev)
   const toggleMobileMenu = () => setIsMobileMenuOpen((prev) => !prev)
   const closeMobileMenu = () => setIsMobileMenuOpen(false)
@@ -169,9 +286,12 @@ export function Navbar() {
         <NavbarContent
           logoSrc={INITIAL_LOGO_URL}
           isDholeraOpen={isDholeraOpen}
+          onOpenDholera={openDholera}
+          onCloseDholera={closeDholera}
           onToggleDholera={toggleDholera}
           isMobileMenuOpen={isMobileMenuOpen}
           onToggleMobileMenu={toggleMobileMenu}
+          onNavigate={onNavigate}
         />
       </nav>
 
@@ -184,9 +304,12 @@ export function Navbar() {
         <NavbarContent
           logoSrc={SCROLLED_LOGO_URL}
           isDholeraOpen={isDholeraOpen}
+          onOpenDholera={openDholera}
+          onCloseDholera={closeDholera}
           onToggleDholera={toggleDholera}
           isMobileMenuOpen={isMobileMenuOpen}
           onToggleMobileMenu={toggleMobileMenu}
+          onNavigate={onNavigate}
         />
       </nav>
 
@@ -196,12 +319,32 @@ export function Navbar() {
       >
         <ul className="navbar__mobile-list">
           <li>
-            <a href="#home" className="navbar__mobile-link" onClick={closeMobileMenu}>
+            <a
+              href="/"
+              className="navbar__mobile-link"
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault()
+                  onNavigate('/')
+                }
+                closeMobileMenu()
+              }}
+            >
               Home
             </a>
           </li>
           <li>
-            <a href="#about" className="navbar__mobile-link" onClick={closeMobileMenu}>
+            <a
+              href="/about"
+              className="navbar__mobile-link"
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault()
+                  onNavigate('/about')
+                }
+                closeMobileMenu()
+              }}
+            >
               About
             </a>
           </li>
@@ -213,30 +356,107 @@ export function Navbar() {
               aria-haspopup="true"
               aria-expanded={isDholeraOpen}
             >
-              <span>Dholera</span>
+              <span>Explore Dholera</span>
               <ChevronDownIcon isOpen={isDholeraOpen} />
             </button>
+            {isDholeraOpen && (
+              <div className="navbar__mobile-submenu">
+                <a
+                  href="/about-dholera"
+                  className="navbar__mobile-sublink"
+                  onClick={(e) => {
+                    if (onNavigate) {
+                      e.preventDefault()
+                      onNavigate('/about-dholera')
+                    }
+                    closeMobileMenu()
+                  }}
+                >
+                  About Dholera
+                </a>
+                <a
+                  href="/news"
+                  className="navbar__mobile-sublink"
+                  onClick={(e) => {
+                    if (onNavigate) {
+                      e.preventDefault()
+                      onNavigate('/news')
+                    }
+                    closeMobileMenu()
+                  }}
+                >
+                  Live News
+                </a>
+                <a
+                  href="/blog"
+                  className="navbar__mobile-sublink"
+                  onClick={(e) => {
+                    if (onNavigate) {
+                      e.preventDefault()
+                      onNavigate('/blog')
+                    }
+                    closeMobileMenu()
+                  }}
+                >
+                  Blogs
+                </a>
+              </div>
+            )}
           </li>
           <li>
             <button
               type="button"
               className="navbar__button navbar__mobile-button"
-              onClick={closeMobileMenu}
+              onClick={() => {
+                if (onNavigate) onNavigate('/about')
+                closeMobileMenu()
+              }}
             >
               About Us
             </button>
           </li>
           <li>
             <a
-              href="#channel-partner"
+              href="/channel-partner"
               className="navbar__mobile-link"
-              onClick={closeMobileMenu}
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault()
+                  onNavigate('/channel-partner')
+                }
+                closeMobileMenu()
+              }}
             >
               Become Our Channel Partner
             </a>
           </li>
           <li>
-            <a href="#contact" className="navbar__mobile-link" onClick={closeMobileMenu}>
+            <a
+              href="/schedule-meeting"
+              className="navbar__mobile-link"
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault()
+                  onNavigate('/schedule-meeting')
+                }
+                closeMobileMenu()
+              }}
+            >
+              Schedule Meeting
+            </a>
+          </li>
+          <li>
+            <a
+              href="/contact"
+              className="navbar__mobile-link"
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault()
+                  onNavigate('/contact')
+                }
+                closeMobileMenu()
+              }}
+            >
               Contact Us
             </a>
           </li>

@@ -73,6 +73,7 @@ export function AboutAcreStoneSection() {
         <div className="acrestone-hero__grid">
           <div
             className="acrestone-logo-wrap acrestone-fade"
+            data-reveal="left"
             style={{ '--acrestone-bg-url': `url("${BACKDROP_IMAGE_URL}")` }}
           >
             <img
@@ -84,7 +85,7 @@ export function AboutAcreStoneSection() {
             />
           </div>
 
-          <div className="acrestone-hero__inner">
+          <div className="acrestone-hero__inner" data-reveal="right">
             <p className="acrestone-eyebrow acrestone-fade">About Acer Stone</p>
             <h2
               id="about-acrestone-heading"

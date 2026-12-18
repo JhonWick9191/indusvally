@@ -13,8 +13,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: clamp(56px, 7vw, 96px) clamp(20px, 4vw, 48px)
-    clamp(28px, 3.5vw, 44px);
+  padding: clamp(36px, 4vw, 56px) clamp(20px, 4vw, 48px)
+    clamp(20px, 2.5vw, 32px);
   background: #ffffff;
 }
 
@@ -99,8 +99,8 @@
 .acrestone-strip-wrap {
   width: 100%;
   background: #ffffff;
-  padding: clamp(24px, 3.2vw, 38px) clamp(20px, 4vw, 48px)
-    clamp(36px, 4.5vw, 56px);
+  padding: clamp(18px, 2.4vw, 28px) clamp(20px, 4vw, 48px)
+    clamp(28px, 3.2vw, 42px);
 }
 
 .acrestone-strip {

@@ -1,0 +1,41 @@
+.jewer-dholera-section {
+  position: relative;
+  width: 100%;
+  background: #ffffff;
+  padding: clamp(36px, 4.5vw, 56px) 0;
+}
+
+.jewer-dholera-section__container {
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+}
+
+.jewer-dholera-section__header {
+  max-width: 1224px;
+  margin: 0 auto var(--section-heading-gap);
+  padding: 0 clamp(16px, 3vw, 24px);
+  text-align: center;
+}
+
+.jewer-dholera-section__heading {
+  margin: 0;
+  color: #280f62;
+  font-family: "Google Sans", sans-serif;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.jewer-dholera-section__media {
+  width: 100%;
+  overflow: hidden;
+}
+
+.jewer-dholera-section__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}

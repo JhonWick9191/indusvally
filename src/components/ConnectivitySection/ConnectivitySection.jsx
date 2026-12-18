@@ -484,7 +484,7 @@ export function ConnectivitySection() {
     >
       <div className="connectivity-section__container">
         {/* LEFT SIDE – Content */}
-        <div className="connectivity-content">
+        <div className="connectivity-content" data-reveal="left">
           <p className="connectivity-content__eyebrow">Connected by design</p>
           <h2 id="connectivity-heading" className="connectivity-content__heading">
             Air. Road. Rail. Sea.
@@ -508,7 +508,7 @@ export function ConnectivitySection() {
         </div>
 
         {/* RIGHT SIDE – Interactive 3D Gujarat Connectivity Model */}
-        <div className="connectivity-stage">
+        <div className="connectivity-stage" data-reveal="right">
           <div
             ref={mountRef}
             className={`connectivity-canvas ${isDragging ? 'is-dragging' : ''}`}
