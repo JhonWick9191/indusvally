@@ -49,7 +49,7 @@ export function LiveUpdatesSection({ onNavigate }) {
 
   useEffect(() => {
     const controller = new AbortController()
-    const apiKey = import.meta.env.VITE_NEWSDATA_API_KEY
+    const apiKey = 'pub_c3a870b1155a460aa19a4af3bc4b1d74'
 
     const fetchNews = async () => {
       if (!apiKey) {
