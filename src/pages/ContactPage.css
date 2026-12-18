@@ -414,3 +414,14 @@
     width: 100%;
   }
 }
+
+@media (max-width: 767px) {
+  .contact-hero__glow-bg {
+    background: #270e62;
+  }
+
+  .contact-hero__glow-bg::after,
+  .contact-hero__blob {
+    display: none;
+  }
+}

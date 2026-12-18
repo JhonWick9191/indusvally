@@ -486,3 +486,14 @@
     align-items: flex-start;
   }
 }
+
+@media (max-width: 767px) {
+  .dholera-hero__glow-bg {
+    background: #270e62;
+  }
+
+  .dholera-hero__glow-bg::after,
+  .dholera-hero__blob {
+    display: none;
+  }
+}

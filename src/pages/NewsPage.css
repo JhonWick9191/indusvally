@@ -280,3 +280,14 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 767px) {
+  .news-hero__glow-bg {
+    background: #270e62;
+  }
+
+  .news-hero__glow-bg::after,
+  .news-hero__blob {
+    display: none;
+  }
+}

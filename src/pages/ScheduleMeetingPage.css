@@ -564,3 +564,14 @@
     width: 100%;
   }
 }
+
+@media (max-width: 767px) {
+  .schedule-hero__glow-bg {
+    background: #270e62;
+  }
+
+  .schedule-hero__glow-bg::after,
+  .schedule-hero__blob {
+    display: none;
+  }
+}

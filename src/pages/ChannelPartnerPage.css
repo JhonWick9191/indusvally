@@ -642,3 +642,14 @@
     width: 100%;
   }
 }
+
+@media (max-width: 767px) {
+  .partner-hero__glow-bg {
+    background: #270e62;
+  }
+
+  .partner-hero__glow-bg::after,
+  .partner-hero__blob {
+    display: none;
+  }
+}

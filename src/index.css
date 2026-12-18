@@ -151,3 +151,43 @@
     transform: translateY(0) scale(1, 1);
   }
 }
+
+@media (max-width: 767px) {
+  html,
+  body {
+    letter-spacing: -0.005em;
+  }
+
+  main h1,
+  main h1[class] {
+    font-size: clamp(1.55rem, 6vw, 2rem);
+    line-height: 1.16;
+    letter-spacing: -0.015em;
+  }
+
+  main h2,
+  main h2[class] {
+    font-size: clamp(1.25rem, 4.8vw, 1.65rem);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+
+  main h3,
+  main h3[class] {
+    font-size: clamp(1rem, 3.8vw, 1.18rem);
+    line-height: 1.28;
+    letter-spacing: -0.01em;
+  }
+
+  main p,
+  main p[class] {
+    font-size: 0.9rem;
+    line-height: 1.52;
+    letter-spacing: -0.005em;
+  }
+
+  main [class*="eyebrow"] {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+  }
+}

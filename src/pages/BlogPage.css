@@ -408,3 +408,14 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 767px) {
+  .blog-hero__glow-bg {
+    background: #270e62;
+  }
+
+  .blog-hero__glow-bg::after,
+  .blog-hero__blob {
+    display: none;
+  }
+}

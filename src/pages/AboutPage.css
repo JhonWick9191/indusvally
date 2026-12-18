@@ -697,3 +697,14 @@
     padding-right: 16px;
   }
 }
+
+@media (max-width: 767px) {
+  .about-hero__glow-bg {
+    background: #270e62;
+  }
+
+  .about-hero__glow-bg::after,
+  .about-hero__blob {
+    display: none;
+  }
+}
